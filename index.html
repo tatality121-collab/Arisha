@@ -1,0 +1,2829 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ARISHA | Official Music</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+    --bg:#0b0b0d;
+    --card:#151518;
+    --red:#d52b3d;
+    --red-light:#ff5368;
+    --text:#f5f5f5;
+    --muted:#929292;
+    --ambient-power:.25;
+}
+
+html{scroll-behavior:smooth}
+
+body{
+    background:radial-gradient(ellipse at top,#241015,var(--bg) 55%);
+    color:var(--text);
+    font-family:'Vazirmatn',sans-serif;
+    padding-bottom:125px;
+    overflow-x:hidden;
+    transition:background 1.2s ease,color 1.2s ease;
+}
+
+body::before,body::after{
+    content:"";
+    position:fixed;
+    pointer-events:none;
+    z-index:0;
+    border-radius:50%;
+    filter:blur(90px);
+    opacity:var(--ambient-power);
+    transition:opacity .5s ease,background 1s ease;
+}
+
+body::before{
+    width:380px;height:380px;
+    background:#8f1028;
+    top:12%;left:-190px;
+}
+
+body::after{
+    width:330px;height:330px;
+    background:#5c1020;
+    right:-170px;bottom:8%;
+}
+
+.container{width:90%;max-width:1000px;margin:auto}
+header.container,main.container{position:relative;z-index:2}
+
+#ambientCanvas{
+    position:fixed;inset:0;width:100%;height:100%;
+    z-index:1;pointer-events:none;opacity:0;
+    transition:opacity .8s ease;
+}
+#ambientCanvas.active{opacity:1}
+
+/* INTRO */
+
+.intro-screen{
+    position:fixed;inset:0;z-index:100;
+    display:flex;align-items:center;justify-content:center;
+    flex-direction:column;gap:12px;background:#080809;
+    transition:opacity .9s ease,visibility .9s ease;
+}
+.intro-screen.hide{opacity:0;visibility:hidden;pointer-events:none}
+.intro-logo{
+    direction:ltr;font-size:clamp(38px,9vw,65px);
+    font-weight:800;letter-spacing:13px;padding-left:13px;
+    color:#fff;text-shadow:0 0 25px #d52b3d88;
+    animation:introReveal 1.4s ease both;
+}
+.intro-line{
+    width:0;height:2px;background:var(--red);
+    box-shadow:0 0 15px var(--red);
+    animation:introLine 1.1s .35s ease forwards;
+}
+.intro-subtitle{
+    color:#888;font-size:10px;letter-spacing:5px;
+    direction:ltr;opacity:0;
+    animation:fadeIn .8s .7s ease forwards;
+}
+@keyframes introReveal{
+    from{opacity:0;transform:translateY(18px);filter:blur(8px)}
+    to{opacity:1;transform:translateY(0);filter:blur(0)}
+}
+@keyframes introLine{to{width:180px}}
+@keyframes fadeIn{to{opacity:1}}
+
+/* HEADER */
+
+header{
+    min-height:75px;display:flex;justify-content:space-between;
+    align-items:center;border-bottom:1px solid #292929;
+}
+.logo{
+    font-size:20px;letter-spacing:5px;direction:ltr;
+    font-weight:800;transition:text-shadow .3s;
+}
+.logo:hover{text-shadow:0 0 18px #d52b3d99}
+.header-text{color:var(--muted);font-size:11px}
+
+/* NAVIGATION */
+
+.site-nav{
+    display:flex;justify-content:center;gap:9px;
+    padding:15px 0 5px;direction:ltr;flex-wrap:wrap;
+}
+.site-nav a,.mirror-toggle{
+    color:#aaa;text-decoration:none;font-size:10px;
+    letter-spacing:1px;padding:8px 13px;
+    border:1px solid #292929;border-radius:20px;
+    transition:.3s;background:transparent;cursor:pointer;
+    font-family:inherit;
+}
+.site-nav a:hover,.mirror-toggle:hover{
+    color:white;background:var(--red);border-color:var(--red);
+}
+.mirror-toggle{
+    color:#d77a85;border-color:#592630;
+}
+
+/* PROFILE */
+
+.profile{display:flex;align-items:center;gap:22px;padding:45px 0}
+.profile-image-wrap{position:relative;flex:0 0 auto;width:100px;height:100px}
+.profile-image-wrap::before{
+    content:"";position:absolute;inset:-13px;border-radius:50%;
+    background:radial-gradient(circle,#d52b3d66 0%,#d52b3d22 45%,transparent 72%);
+    filter:blur(10px);animation:profileGlow 3.2s ease-in-out infinite;
+}
+.profile img{
+    position:relative;width:100%;height:100%;border-radius:50%;
+    object-fit:cover;border:2px solid var(--red);
+    box-shadow:0 0 25px #d52b3d55;
+    transition:transform .4s,box-shadow .4s;
+}
+.profile img:hover{transform:scale(1.05);box-shadow:0 0 35px #d52b3d99}
+@keyframes profileGlow{
+    0%,100%{opacity:.55;transform:scale(.92)}
+    50%{opacity:1;transform:scale(1.13)}
+}
+.profile h1{font-size:38px;letter-spacing:5px;direction:ltr}
+.profile p{color:var(--muted);font-size:12px}
+
+/* SOCIAL LINKS */
+
+.socials{display:flex;gap:9px;margin-top:14px;flex-wrap:wrap}
+.socials a{
+    display:inline-flex;align-items:center;gap:7px;color:white;
+    text-decoration:none;font-size:11px;border:1px solid #333;
+    padding:7px 12px;border-radius:20px;transition:.3s;
+}
+.socials a:hover{
+    background:var(--red);border-color:var(--red);
+    transform:translateY(-3px);box-shadow:0 5px 18px #d52b3d44;
+}
+.socials svg{
+    width:15px;height:15px;fill:none;stroke:currentColor;
+    stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;
+}
+
+/* MUSIC */
+
+.section-title{
+    display:flex;justify-content:space-between;
+    align-items:center;margin:15px 0 18px;
+}
+.section-title h2{font-size:19px}
+.section-title span{color:var(--muted);font-size:10px;direction:ltr}
+
+.search-wrap{position:relative;margin-bottom:17px}
+.search-wrap input{
+    width:100%;height:46px;background:#151518;
+    border:1px solid #303034;border-radius:12px;
+    outline:none;color:white;padding:0 43px 0 42px;
+    font-family:inherit;font-size:12px;
+    transition:border-color .3s,box-shadow .3s;
+}
+.search-wrap input:focus{border-color:#9b2938;box-shadow:0 0 18px #d52b3d22}
+.search-wrap input::placeholder{color:#777}
+.search-icon{
+    position:absolute;right:15px;top:50%;
+    transform:translateY(-50%);color:#888;font-size:17px;
+    pointer-events:none;
+}
+.clear-search{
+    position:absolute;left:12px;top:50%;transform:translateY(-50%);
+    background:none;border:none;color:#999;font-size:18px;
+    cursor:pointer;display:none;
+}
+.clear-search.show{display:block}
+.search-hint{color:#777;font-size:10px;margin:-8px 3px 14px}
+.music-list{display:grid;gap:12px}
+
+.song{
+    display:flex;align-items:center;gap:13px;
+    background:var(--card);border:1px solid #292929;
+    border-radius:14px;padding:11px;
+    transition:border-color .3s,transform .3s,opacity .6s,box-shadow .3s;
+    opacity:0;transform:translateY(20px);
+}
+.song.visible{opacity:1;transform:translateY(0)}
+.song:hover{
+    border-color:#862330;transform:translateY(-3px);
+    box-shadow:0 8px 25px #0005;
+}
+.cover{
+    width:68px;height:68px;object-fit:cover;
+    border-radius:9px;cursor:zoom-in;
+    transition:transform .4s,filter .4s,box-shadow .4s;
+}
+.cover:hover{
+    transform:scale(1.07) rotate(-1deg);
+    filter:brightness(1.17);box-shadow:0 0 20px #d52b3d55;
+}
+.song-info{flex:1;min-width:0}
+.song-info h3{font-size:14px;cursor:pointer;width:fit-content;transition:color .2s}
+.song-info h3:hover{color:#ff8291}
+.song-info p{color:var(--muted);font-size:10px;margin-top:4px}
+.new{
+    color:#ff9da8;background:#68202b;font-size:9px;
+    padding:2px 7px;border-radius:10px;margin-right:5px;
+}
+.actions{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.actions button{
+    border:1px solid #363636;background:#202024;color:white;
+    padding:8px 10px;border-radius:9px;font-size:11px;
+    cursor:pointer;transition:.2s;font-family:inherit;
+}
+.actions button:hover,.actions button.active{
+    background:var(--red);border-color:var(--red);
+    transform:translateY(-2px);box-shadow:0 4px 12px #d52b3d33;
+}
+.actions .play{font-size:14px}
+.actions button:active{transform:scale(.94)}
+.no-results{
+    display:none;text-align:center;padding:35px 15px;color:#999;
+    font-size:13px;background:#151518;border:1px solid #292929;border-radius:14px;
+}
+.no-results.show{display:block}
+
+/* TRACK PAGE */
+
+.track-page{
+    display:none;margin-top:28px;padding:22px;
+    background:linear-gradient(145deg,#1a1518,#111114);
+    border:1px solid #3a252a;border-radius:18px;
+    animation:pageReveal .45s ease both;
+}
+.track-page.show{display:block}
+@keyframes pageReveal{
+    from{opacity:0;transform:translateY(15px);filter:blur(4px)}
+    to{opacity:1;transform:translateY(0);filter:blur(0)}
+}
+.track-back{
+    border:1px solid #444;color:#ddd;background:#202024;
+    padding:7px 13px;border-radius:9px;font-family:inherit;
+    font-size:11px;cursor:pointer;margin-bottom:22px;transition:.25s;
+}
+.track-back:hover{background:var(--red);border-color:var(--red)}
+.track-main{display:flex;align-items:center;gap:22px}
+.track-main img{
+    width:155px;height:155px;border-radius:12px;object-fit:cover;
+    box-shadow:0 8px 30px #0008;cursor:zoom-in;
+}
+.track-details{min-width:0}
+.track-details .track-label{color:#d66b79;font-size:10px;letter-spacing:2px;direction:ltr}
+.track-details h2{font-size:25px;margin:7px 0}
+.track-details p{color:var(--muted);font-size:11px}
+.track-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:17px}
+.track-actions button{
+    border:1px solid #393939;background:#222226;color:white;
+    padding:9px 13px;border-radius:9px;font-family:inherit;
+    font-size:11px;cursor:pointer;transition:.2s;
+}
+.track-actions button:hover{background:var(--red);border-color:var(--red)}
+.track-lyrics-title{margin-top:30px;padding-top:18px;border-top:1px solid #333;font-size:14px}
+.track-lyrics{color:#c6c6c6;white-space:pre-line;line-height:2.2;font-size:12px;margin-top:12px}
+
+/* LOST MEMORIES GALLERY */
+
+.gallery-section{margin-top:65px;scroll-margin-top:25px}
+
+.memories-intro{
+    position:relative;min-height:265px;
+    display:flex;flex-direction:column;align-items:center;
+    justify-content:center;overflow:hidden;
+    border:1px solid #332329;border-radius:18px;
+    background:linear-gradient(145deg,#171316,#0c0b0d 75%);
+    cursor:pointer;isolation:isolate;
+    transition:border-color .5s,box-shadow .5s,transform .5s;
+}
+.memories-intro:hover{
+    border-color:#71303a;
+    box-shadow:0 15px 45px #0008,0 0 35px #7c182522;
+}
+.memories-intro::before{
+    content:"";position:absolute;inset:0;z-index:-1;
+    background:radial-gradient(ellipse at 50% 60%,#70202a24,transparent 65%);
+    pointer-events:none;
+}
+.memory-stack{
+    position:relative;width:190px;height:150px;
+    margin-top:3px;transition:transform .6s cubic-bezier(.2,.8,.2,1);
+}
+.memory-photo{
+    position:absolute;width:105px;height:128px;
+    padding:7px 7px 20px;background:#d7d0c6;
+    box-shadow:0 9px 25px #0009;
+    border-radius:2px;overflow:hidden;
+    transition:transform .7s cubic-bezier(.2,.8,.2,1),filter .5s;
+}
+.memory-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.memory-photo:nth-child(1){left:15px;top:12px;transform:rotate(-13deg)}
+.memory-photo:nth-child(2){left:48px;top:0;transform:rotate(5deg)}
+.memory-photo:nth-child(3){left:78px;top:15px;transform:rotate(15deg)}
+.memory-photo:nth-child(4){left:43px;top:22px;transform:rotate(-3deg)}
+.memories-intro:hover .memory-photo:nth-child(1){transform:translate(-13px,5px) rotate(-20deg)}
+.memories-intro:hover .memory-photo:nth-child(2){transform:translateY(-12px) rotate(0deg)}
+.memories-intro:hover .memory-photo:nth-child(3){transform:translate(13px,5px) rotate(21deg)}
+.memories-intro:hover .memory-photo:nth-child(4){transform:translateY(12px) rotate(-5deg)}
+.memories-title{
+    direction:ltr;font-size:18px;letter-spacing:5px;
+    color:#eee;margin-top:12px;font-weight:600;
+    text-shadow:0 0 15px #a72b3b44;
+}
+.memories-subtitle{
+    direction:ltr;color:#8b777b;font-size:9px;
+    letter-spacing:3px;margin-top:7px;
+}
+.memories-open{
+    margin-top:14px;padding:7px 15px;
+    border:1px solid #60303a;border-radius:20px;
+    color:#c78b93;font-size:9px;letter-spacing:2px;
+    direction:ltr;transition:.3s;
+}
+.memories-intro:hover .memories-open{
+    background:#63202d;color:#fff;border-color:#8d3040;
+}
+.memories-grid-wrap{
+    display:none;margin-top:20px;
+    animation:pageReveal .65s ease both;
+}
+.memories-grid-wrap.open{display:block}
+.memories-grid-heading{
+    display:flex;justify-content:space-between;align-items:center;
+    margin-bottom:14px;color:#a99a9d;font-size:10px;
+}
+.memories-grid-heading button{
+    background:transparent;color:#bb8189;border:1px solid #4b2b31;
+    border-radius:8px;padding:6px 12px;font:inherit;cursor:pointer;
+}
+.gallery-grid{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:17px;
+}
+.gallery-item{
+    position:relative;overflow:hidden;border-radius:3px;
+    background:#d7d0c6;padding:8px 8px 30px;
+    cursor:zoom-in;aspect-ratio:4/5;
+    box-shadow:0 8px 25px #0008;
+    transform:rotate(var(--tilt,0deg));
+    transition:transform .4s,box-shadow .4s;
+    animation:pageReveal .5s ease both;
+}
+.gallery-item:nth-child(3n+1){--tilt:-2deg}
+.gallery-item:nth-child(3n+2){--tilt:1.5deg}
+.gallery-item:nth-child(3n){--tilt:2deg}
+.gallery-item:hover{
+    transform:translateY(-7px) rotate(0) scale(1.025);
+    box-shadow:0 15px 35px #000b,0 0 20px #d52b3d22;
+    z-index:2;
+}
+.gallery-item img{width:100%;height:100%;object-fit:cover;display:block}
+.gallery-caption{
+    position:absolute;inset:auto 0 0;padding:7px 10px 8px;
+    color:#242124;text-align:center;
+}
+.gallery-caption strong{display:block;font-size:11px}
+.gallery-caption span{color:#696064;font-size:9px}
+
+/* GALLERY LIGHTBOX */
+
+.gallery-modal-content{
+    position:relative;width:min(90vw,600px);max-height:90vh;
+    display:flex;flex-direction:column;align-items:center;gap:14px;
+    background:transparent;border:0;padding:0;overflow:visible;
+    transform:scale(.9);transition:transform .35s cubic-bezier(.2,.8,.2,1);
+}
+.modal.show .gallery-modal-content{transform:scale(1)}
+.gallery-image-wrap{width:100%;display:flex;justify-content:center;align-items:center}
+#galleryLargeImage{
+    max-width:100%;max-height:72vh;object-fit:contain;
+    border-radius:12px;box-shadow:0 0 40px #000,0 0 35px #d52b3d33;
+}
+.gallery-modal-info{text-align:center;color:white}
+.gallery-modal-info h3{font-size:16px}
+.gallery-modal-info p{color:#aaa;font-size:11px;margin-top:3px}
+.gallery-arrow{
+    position:absolute;top:42%;transform:translateY(-50%);
+    width:40px;height:40px;border-radius:50%;
+    border:1px solid #555;background:#17171be8;color:white;
+    font-size:20px;cursor:pointer;z-index:3;transition:.2s;
+}
+.gallery-arrow:hover{background:var(--red);border-color:var(--red)}
+.gallery-prev{left:-52px}
+.gallery-next{right:-52px}
+
+/* ANONYMOUS MESSAGE */
+
+.message-section{margin-top:55px;scroll-margin-top:25px}
+.anonymous-card{
+    display:flex;align-items:center;justify-content:space-between;
+    gap:15px;padding:22px;
+    background:linear-gradient(135deg,#1b1418,#121215);
+    border:1px solid #46232b;border-radius:15px;
+    transition:border-color .3s,transform .3s,box-shadow .3s;
+}
+.anonymous-card:hover{
+    border-color:var(--red);transform:translateY(-3px);
+    box-shadow:0 10px 30px #0005;
+}
+.anonymous-info h3{font-size:15px}
+.anonymous-info p{color:#aaa;font-size:11px;margin-top:5px}
+.anonymous-label{
+    display:inline-block;color:#ff9da8;background:#68202b;
+    padding:3px 9px;border-radius:15px;font-size:10px;margin-top:9px;
+}
+.anonymous-link{
+    flex:0 0 auto;text-decoration:none;color:white;
+    background:var(--red);border:1px solid var(--red);
+    padding:10px 16px;border-radius:10px;font-size:11px;transition:.25s;
+}
+.anonymous-link:hover{background:#a91e30;box-shadow:0 0 18px #d52b3d55}
+
+/* FOOTER */
+
+footer{
+    text-align:center;color:#666;font-size:10px;margin-top:50px;
+    direction:ltr;padding-bottom:15px;
+}
+.footer-socials{justify-content:center;margin:18px 0}
+.footer-socials a{font-size:10px}
+
+/* MUSIC PLAYER */
+
+.player{
+    position:fixed;bottom:0;left:0;width:100%;
+    background:#17171bf2;backdrop-filter:blur(15px);
+    border-top:1px solid #333;padding:12px 0;z-index:20;
+    box-shadow:0 -8px 30px #0005;transition:height .3s ease;
+}
+.player-inner{
+    width:90%;max-width:1000px;margin:auto;
+    display:flex;align-items:center;gap:12px;
+}
+.player-cover{
+    width:45px;height:45px;border-radius:8px;
+    object-fit:cover;transition:box-shadow .3s,transform .3s;
+}
+.player.playing .player-cover{box-shadow:0 0 17px #d52b3d88;transform:scale(1.04)}
+.player-info{flex:1;min-width:0}
+.player-info h4{font-size:12px}
+.player-info p{font-size:9px;color:var(--muted)}
+.player button{
+    width:42px;height:42px;border:0;border-radius:50%;
+    background:var(--red);color:white;cursor:pointer;
+    font-size:15px;transition:.2s;flex:0 0 auto;
+}
+.player button:hover{transform:scale(1.08);box-shadow:0 0 17px #d52b3d88}
+.player-controls{display:flex;align-items:center;gap:7px}
+.player-controls button{
+    width:34px;height:34px;background:#29292e;
+    border:1px solid #3c3c42;font-size:13px;
+}
+.player-controls button.active{background:var(--red);border-color:var(--red)}
+.player-extra{display:flex;align-items:center;gap:8px}
+.volume-control{width:75px;accent-color:var(--red);cursor:pointer}
+.progress-wrap{width:90%;max-width:1000px;margin:auto;direction:ltr}
+.progress{
+    width:100%;margin-top:8px;height:4px;appearance:none;
+    -webkit-appearance:none;background:#444;border-radius:10px;
+    cursor:pointer;outline:none;
+}
+.progress::-webkit-slider-thumb{
+    appearance:none;-webkit-appearance:none;width:10px;height:10px;
+    border-radius:50%;background:var(--red-light);
+    box-shadow:0 0 9px var(--red);opacity:1;
+}
+.progress::-moz-range-thumb{
+    width:10px;height:10px;border:0;border-radius:50%;
+    background:var(--red-light);box-shadow:0 0 9px var(--red);opacity:1;
+}
+.player-expand{display:none}
+
+/* MOBILE FULL PLAYER */
+
+@media(max-width:600px){
+    .player-inner,.progress-wrap{width:92%}
+    .player-controls{gap:3px}
+    .player-controls button{width:30px;height:30px;font-size:11px}
+    .volume-control{display:none}
+    .player-expand{
+        display:block;width:27px!important;height:27px!important;
+        font-size:12px!important;background:#29292e!important;
+    }
+    .player.mobile-expanded{
+        height:100dvh;display:flex;flex-direction:column;
+        justify-content:center;padding:30px 0;z-index:60;
+    }
+    .player.mobile-expanded .player-inner{flex-direction:column;gap:20px}
+    .player.mobile-expanded .player-cover{
+        width:min(70vw,300px);height:min(70vw,300px);border-radius:15px;
+    }
+    .player.mobile-expanded .player-info{text-align:center}
+    .player.mobile-expanded .player-info h4{font-size:20px}
+    .player.mobile-expanded .player-info p{font-size:11px}
+    .player.mobile-expanded .player-controls{gap:12px}
+    .player.mobile-expanded .player-controls button{width:43px;height:43px;font-size:15px}
+    .player.mobile-expanded #mainPlay{width:55px;height:55px;font-size:20px}
+    .player.mobile-expanded .volume-control{display:block;width:150px}
+    .player.mobile-expanded .player-extra{margin-top:10px}
+    .player.mobile-expanded .progress-wrap{margin-top:25px}
+    .player.mobile-expanded .player-expand{
+        position:absolute;top:20px;left:20px;
+        width:40px!important;height:40px!important;font-size:18px!important;
+    }
+}
+
+/* AUDIO WAVE */
+
+#audioWave {
+    position: fixed;
+    bottom: 100px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 240px;
+    height: 36px;
+    z-index: 21;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity .5s ease;
+}
+
+#audioWave.active { opacity: 1; }
+
+/* MODALS */
+
+.modal{
+    position:fixed;inset:0;background:#000d;backdrop-filter:blur(7px);
+    display:flex;align-items:center;justify-content:center;
+    padding:20px;z-index:50;opacity:0;visibility:hidden;
+    pointer-events:none;transition:opacity .3s,visibility .3s;
+}
+.modal.show{opacity:1;visibility:visible;pointer-events:auto}
+.modal-content{
+    background:#19191d;width:100%;max-width:500px;max-height:80vh;
+    overflow-y:auto;padding:23px;border-radius:17px;
+    border:1px solid #393939;transform:translateY(20px) scale(.97);
+    transition:transform .3s;
+}
+.modal.show .modal-content{transform:translateY(0) scale(1)}
+.modal-header{display:flex;justify-content:space-between;align-items:center}
+.modal-header h2{font-size:18px}
+.close{
+    background:none;border:1px solid #444;color:white;
+    padding:6px 10px;border-radius:8px;cursor:pointer;
+}
+.lyrics{white-space:pre-line;line-height:2.3;font-size:14px;color:#ccc;margin-top:20px}
+
+/* COVER LIGHTBOX */
+
+.cover-modal-content{
+    background:transparent;border:0;padding:0;width:auto;
+    max-width:90vw;max-height:90vh;overflow:visible;
+    display:flex;justify-content:center;align-items:center;
+    transform:scale(.9);transition:transform .35s cubic-bezier(.2,.8,.2,1);
+}
+.modal.show .cover-modal-content{transform:scale(1)}
+#largeCover{
+    display:block;max-width:90vw;max-height:85vh;
+    object-fit:contain;border-radius:12px;
+    box-shadow:0 0 40px #000,0 0 35px #d52b3d33;
+}
+.cover-close{
+    position:absolute;top:25px;right:25px;z-index:2;
+    background:#222;border:1px solid #555;color:white;
+    width:38px;height:38px;border-radius:50%;cursor:pointer;font-size:18px;
+}
+
+/* SPIDER */
+
+.spider{
+    position:fixed;left:18px;top:0;width:38px;height:75px;
+    z-index:18;pointer-events:none;opacity:.9;
+    transform-origin:top center;transition:transform .25s ease-out;
+}
+.spider::before{
+    content:"";position:absolute;top:0;left:50%;
+    width:1px;height:32px;background:#d52b3d;opacity:.75;
+}
+.spider svg{
+    position:absolute;top:27px;left:0;width:100%;
+    height:48px;overflow:visible;transform:rotate(180deg);
+}
+.spider.running{animation:spiderRun .45s ease-in-out infinite alternate}
+@keyframes spiderRun{
+    from{transform:rotate(-5deg)}
+    to{transform:rotate(5deg)}
+}
+
+/* SCROLL REVEAL */
+
+.reveal{
+    opacity:0;transform:translateY(22px);
+    transition:opacity .8s ease,transform .8s ease;
+}
+.reveal.revealed{opacity:1;transform:translateY(0)}
+
+/* TOAST */
+
+.toast{
+    position:fixed;bottom:115px;left:50%;
+    transform:translate(-50%,15px);z-index:70;
+    background:#242428;color:white;border:1px solid #71303a;
+    border-radius:10px;padding:10px 16px;font-size:11px;
+    opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;
+    box-shadow:0 5px 25px #0008;white-space:nowrap;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* MIRROR MODE */
+
+body.mirror-mode{
+    --bg:#080809;
+    --card:#101012;
+    --red:#721b29;
+    --red-light:#a43a49;
+    --text:#c8c3c4;
+    --muted:#777174;
+    --ambient-power:.12;
+    background:radial-gradient(ellipse at top,#170d11,#080809 60%);
+}
+body.mirror-mode::before{background:#4b111d;opacity:.13}
+body.mirror-mode::after{background:#321019;opacity:.1}
+body.mirror-mode .logo{text-shadow:0 0 15px #731b2b66}
+body.mirror-mode .profile img{filter:grayscale(.45) brightness(.75)}
+body.mirror-mode .profile-image-wrap::before{opacity:.25}
+body.mirror-mode .song,
+body.mirror-mode .search-wrap input{
+    background:#101012;border-color:#242024;
+}
+body.mirror-mode .song:hover{border-color:#54202a}
+body.mirror-mode .track-page,
+body.mirror-mode .anonymous-card{
+    background:linear-gradient(145deg,#151014,#0c0b0d);
+    border-color:#302027;
+}
+body.mirror-mode .site-nav a,
+body.mirror-mode .mirror-toggle{border-color:#302329;color:#9c858b}
+body.mirror-mode .site-nav a:hover,
+body.mirror-mode .mirror-toggle:hover{background:#42151f;color:#ddd}
+body.mirror-mode .memories-intro{
+    background:linear-gradient(145deg,#100d0f,#080809);
+    border-color:#24181d;
+}
+body.mirror-mode .memory-photo{filter:brightness(.65) grayscale(.3)}
+body.mirror-mode .memories-title{color:#a99da0;text-shadow:none}
+body.mirror-mode .gallery-item{filter:brightness(.76) saturate(.65)}
+body.mirror-mode .gallery-item:hover{filter:brightness(.9) saturate(.8)}
+body.mirror-mode .player{
+    background:#101012f5;border-color:#302329;
+}
+body.mirror-mode .player button{background:#541722}
+body.mirror-mode .player-controls button{background:#1d191d;border-color:#38262c}
+body.mirror-mode .player-controls button.active{background:#541722}
+body.mirror-mode .progress{background:#30272b}
+body.mirror-mode .progress::-webkit-slider-thumb{background:#a43a49;box-shadow:0 0 7px #721b29}
+body.mirror-mode .progress::-moz-range-thumb{background:#a43a49;box-shadow:0 0 7px #721b29}
+body.mirror-mode .spider{opacity:.55}
+body.mirror-mode .spider::before{background:#722332}
+body.mirror-mode .spider svg g{stroke:#722332}
+body.mirror-mode .spider svg ellipse,
+body.mirror-mode .spider svg circle{stroke:#722332}
+
+/* MIRROR TRANSITION */
+
+.mirror-transition{
+    position:fixed;inset:0;z-index:120;
+    display:flex;align-items:center;justify-content:center;
+    flex-direction:column;gap:14px;
+    background:#050506;
+    opacity:0;visibility:hidden;pointer-events:none;
+    transition:opacity .7s,visibility .7s;
+}
+.mirror-transition.active{opacity:1;visibility:visible}
+.mirror-transition p{
+    direction:ltr;font-size:clamp(15px,4vw,24px);
+    letter-spacing:5px;color:#b7a6aa;
+    text-align:center;text-shadow:0 0 20px #681b2a;
+}
+.mirror-transition span{
+    direction:ltr;font-size:9px;letter-spacing:4px;color:#67434b;
+}
+.mirror-transition::before{
+    content:"";position:absolute;width:230px;height:230px;
+    border:1px solid #571b29;border-radius:50%;
+    box-shadow:0 0 50px #571b2933,inset 0 0 50px #571b2922;
+    animation:mirrorPulse 2.5s ease-in-out infinite;
+}
+@keyframes mirrorPulse{
+    0%,100%{transform:scale(.9);opacity:.25}
+    50%{transform:scale(1.1);opacity:.8}
+}
+
+/* SUBTLE MIRROR ATMOSPHERE */
+
+.mirror-grain{
+    position:fixed;inset:-50%;z-index:4;pointer-events:none;
+    opacity:0;transition:opacity 1s;
+    background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E");
+    animation:grainMove .35s steps(3) infinite;
+}
+body.mirror-mode .mirror-grain{opacity:.075}
+@keyframes grainMove{
+    0%{transform:translate(0,0)}
+    25%{transform:translate(-2%,1%)}
+    50%{transform:translate(1%,-2%)}
+    75%{transform:translate(2%,1%)}
+    100%{transform:translate(-1%,-1%)}
+}
+
+.mirror-whisper{
+    position:fixed;left:50%;top:20%;
+    transform:translate(-50%,-10px);
+    z-index:5;pointer-events:none;opacity:0;
+    color:#a58b91;font-size:10px;letter-spacing:3px;
+    direction:ltr;text-align:center;
+    transition:opacity 2s,transform 2s;
+    text-shadow:0 0 15px #581b29;
+}
+.mirror-whisper.show{opacity:.5;transform:translate(-50%,0)}
+
+/* MOBILE */
+
+@media(max-width:600px){
+    .container{width:92%}
+    .profile{padding:32px 0;gap:15px}
+    .profile-image-wrap{width:78px;height:78px}
+    .profile h1{font-size:29px;letter-spacing:3px}
+    .profile p{font-size:10px}
+    .socials{gap:5px}
+    .socials a{font-size:9px;padding:5px 9px}
+    .cover{width:55px;height:55px}
+    .song{gap:9px;padding:9px}
+    .song-info h3{font-size:12px}
+    .actions{gap:4px}
+    .actions button{padding:7px;font-size:9px}
+    .track-page{padding:15px}
+    .track-main{gap:14px}
+    .track-main img{width:112px;height:112px}
+    .track-details h2{font-size:19px}
+    .track-actions{gap:5px}
+    .track-actions button{padding:7px 9px;font-size:10px}
+    .gallery-grid{grid-template-columns:repeat(2,1fr);gap:12px}
+    .gallery-prev{left:5px}
+    .gallery-next{right:5px}
+    .gallery-arrow{width:34px;height:34px;background:#17171be8}
+    .anonymous-card{padding:16px}
+    .anonymous-link{padding:9px 11px;font-size:10px}
+    .site-nav{gap:5px}
+    .site-nav a,.mirror-toggle{font-size:9px;padding:7px 10px}
+    .memories-intro{min-height:235px}
+    .memory-stack{transform:scale(.9)}
+    .memories-title{font-size:15px}
+}
+@media(max-width:420px){
+    .actions button{padding:6px;font-size:8px}
+    .actions{gap:3px}
+    .cover{width:48px;height:48px}
+    .track-main img{width:95px;height:95px}
+    .player-info h4{font-size:10px}
+    .player-inner{gap:7px}
+}
+@media(max-width:350px){.actions .share{display:none}}
+@media(prefers-reduced-motion:reduce){
+    *,*::before,*::after{
+        scroll-behavior:auto!important;
+        animation-duration:.01ms!important;
+        transition-duration:.01ms!important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="intro-screen" id="introScreen">
+    <div class="intro-logo">ARISHA</div>
+    <div class="intro-line"></div>
+    <div class="intro-subtitle">OFFICIAL MUSIC</div>
+</div>
+
+<div class="mirror-transition" id="mirrorTransition">
+    <p id="mirrorTransitionText">THERE IS ANOTHER SIDE...</p>
+    <span>ARISHA · MIRROR MODE</span>
+</div>
+
+<div class="mirror-grain"></div>
+<div class="mirror-whisper" id="mirrorWhisper">NOTHING FEELS THE SAME.</div>
+
+<canvas id="ambientCanvas"></canvas>
+
+<header class="container reveal">
+    <div class="logo">ARISHA</div>
+    <div class="header-text">OFFICIAL MUSIC</div>
+</header>
+
+<nav class="site-nav container" aria-label="Main navigation">
+    <a href="#home">HOME</a>
+    <a href="#musicSection">MUSIC</a>
+    <a href="#gallerySection">GALLERY</a>
+    <a href="#messageSection">MESSAGE</a>
+    <button class="mirror-toggle" id="mirrorToggle">◉ MIRROR MODE</button>
+</nav>
+
+<main class="container" id="home">
+
+    <section class="profile reveal">
+        <div class="profile-image-wrap">
+            <img src="خودم.jpg" alt="Artist">
+        </div>
+
+        <div>
+            <h1>ARISHA</h1>
+            <p>"I turn my life into lyrics."</p>
+
+            <div class="socials">
+
+                <a href="https://www.instagram.com/xarisha21?evlk=MWd3YXRrbmk3em10aA==" target="_blank" rel="noopener noreferrer">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <rect x="3" y="3" width="18" height="18" rx="5"/>
+                        <circle cx="12" cy="12" r="4"/>
+                        <circle cx="18" cy="6" r="1" fill="currentColor" stroke="none"/>
+                    </svg>
+                    Instagram ↗
+                </a>
+
+                <a href="https://t.me/xArisha22" target="_blank" rel="noopener noreferrer">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M22 2 11 13"/>
+                        <path d="m22 2-7 20-4-9-9-4Z"/>
+                    </svg>
+                    Telegram ↗
+                </a>
+
+                <a href="https://www.instagram.com/xarisha21?evlk=MWd3YXRrbmk3em10aA==" target="_blank" rel="noopener noreferrer">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M3 14c2-5 5-5 7-2s4 3 6-1 4-4 5-2"/>
+                        <path d="M3 18c2-5 5-5 7-2s4 3 6-1 4-4 5-2"/>
+                    </svg>
+                    SoundCloud ↗
+                </a>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="musicSection" class="reveal">
+        <div class="section-title">
+            <h2>آهنگ‌ها</h2>
+            <span>SELECT A TRACK</span>
+        </div>
+
+        <div class="search-wrap">
+            <span class="search-icon">⌕</span>
+            <input type="search" id="songSearch"
+                placeholder="جست‌وجوی نام آهنگ یا بخشی از متن Lyrics..."
+                autocomplete="off" aria-label="جست‌وجوی آهنگ و متن ترانه">
+            <button class="clear-search" id="clearSearch" aria-label="پاک کردن جست‌وجو">×</button>
+        </div>
+
+        <p class="search-hint">جست‌وجو بین نام آهنگ‌ها و متن ترانه‌ها به‌صورت زنده انجام می‌شود.</p>
+        <div class="music-list" id="musicList"></div>
+        <div class="no-results" id="noResults">نتیجه‌ای برای جست‌وجوی شما پیدا نشد.</div>
+    </section>
+
+    <section class="track-page" id="trackPage">
+        <button class="track-back" id="trackBack">→ بازگشت به آهنگ‌ها</button>
+
+        <div class="track-main">
+            <img id="trackCover" src="" alt="Track cover" onclick="openCurrentTrackCover()">
+            <div class="track-details">
+                <div class="track-label">ARISHA · SINGLE</div>
+                <h2 id="trackName"></h2>
+                <p id="trackYear"></p>
+                <div class="track-actions">
+                    <button id="trackPlay">▶ پخش آهنگ</button>
+                    <button id="trackLyricsButton">Lyrics</button>
+                    <button id="trackDownload">Download</button>
+                    <button id="trackCopy">Copy Link</button>
+                </div>
+            </div>
+        </div>
+
+        <h3 class="track-lyrics-title">Lyrics</h3>
+        <div class="track-lyrics" id="trackLyrics"></div>
+    </section>
+
+    <!-- LOST MEMORIES -->
+
+    <section class="gallery-section reveal" id="gallerySection">
+
+        <div class="section-title">
+            <h2>LOST MEMORIES</h2>
+            <span>FRAGMENTS OF THE PAST</span>
+        </div>
+
+        <div class="memories-intro" id="memoriesIntro" role="button" tabindex="0" aria-label="Open Lost Memories gallery">
+
+            <div class="memory-stack" id="memoryStack">
+                <div class="memory-photo"><img src="IMG_20261127_233621_907.jpg" alt=""></div>
+                <div class="memory-photo"><img src="ENGARI CO.jpg" alt=""></div>
+                <div class="memory-photo"><img src="FAKE CO.jpg" alt=""></div>
+                <div class="memory-photo"><img src="FAKE CO.jpg" alt=""></div>
+            </div>
+
+            <div class="memories-title">LOST MEMORIES</div>
+            <div class="memories-subtitle">SOME MOMENTS NEVER FADE</div>
+            <div class="memories-open">OPEN MEMORIES ↗</div>
+        </div>
+
+        <div class="memories-grid-wrap" id="memoriesGridWrap">
+            <div class="memories-grid-heading">
+                <span>THE COLLECTION · 7 PHOTOGRAPHS</span>
+                <button id="closeMemoriesGrid">CLOSE ×</button>
+            </div>
+            <div class="gallery-grid" id="galleryGrid"></div>
+        </div>
+
+    </section>
+
+    <!-- ANONYMOUS MESSAGE -->
+
+    <section class="message-section reveal" id="messageSection">
+        <div class="section-title">
+            <h2>ANONYMOUS MESSAGE</h2>
+            <span>YOUR WORDS, YOUR CHOICE</span>
+        </div>
+
+        <div class="anonymous-card">
+            <div class="anonymous-info">
+                <h3>پیام ناشناس برای آریشا</h3>
+                <p>می‌تونی بدون نمایش هویتت پیام بفرستی.</p>
+                <span class="anonymous-label">ناشناس</span>
+            </div>
+
+            <a class="anonymous-link"
+                href="https://t.me/HidenChat_Bot?start=7562656697"
+                target="_blank" rel="noopener noreferrer">
+                ارسال پیام ↗
+            </a>
+        </div>
+    </section>
+
+    <footer class="reveal">
+        <div class="socials footer-socials">
+            <a href="https://www.instagram.com/xarisha21?evlk=MWd3YXRrbmk3em10aA==" target="_blank" rel="noopener noreferrer">Instagram ↗</a>
+            <a href="https://t.me/xArisha22" target="_blank" rel="noopener noreferrer">Telegram ↗</a>
+            <a href="https://www.instagram.com/xarisha21?evlk=MWd3YXRrbmk3em10aA==" target="_blank" rel="noopener noreferrer">SoundCloud ↗</a>
+        </div>
+        ARISHA · INDEPENDENT ARTIST
+    </footer>
+
+</main>
+
+<!-- MUSIC PLAYER -->
+
+<div class="player" id="player">
+    <div class="player-inner">
+
+        <img class="player-cover" id="playerCover" src="" alt="">
+
+        <div class="player-info" id="playerInfo">
+            <h4 id="playerTitle">هنوز آهنگی انتخاب نشده</h4>
+            <p>ARISHA · NOW PLAYING</p>
+        </div>
+
+        <div class="player-controls">
+            <button id="previousTrack" title="Previous track">⏮</button>
+            <button id="mainPlay">▶</button>
+            <button id="nextTrack" title="Next track">⏭</button>
+        </div>
+
+        <div class="player-extra">
+            <button id="repeatButton" title="Repeat mode">↻</button>
+            <input type="range" class="volume-control" id="volumeControl"
+                min="0" max="1" step="0.01" value="1" title="Volume">
+        </div>
+
+        <button class="player-expand" id="playerExpand" title="Expand player">⛶</button>
+    </div>
+
+    <div class="progress-wrap">
+        <input type="range" class="progress" id="progress" min="0" max="100" value="0">
+    </div>
+</div>
+
+<!-- AUDIO WAVE -->
+
+<canvas id="audioWave"></canvas>
+
+<!-- LYRICS WINDOW -->
+
+<div class="modal" id="lyricsModal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2 id="lyricsTitle">Lyrics</h2>
+            <button class="close" id="closeModal">✕</button>
+        </div>
+        <div class="lyrics" id="lyricsText"></div>
+    </div>
+</div>
+
+<!-- COVER WINDOW -->
+
+<div class="modal" id="coverModal">
+    <button class="cover-close" id="closeCover">✕</button>
+    <div class="cover-modal-content">
+        <img id="largeCover" src="" alt="Album cover">
+    </div>
+</div>
+
+<!-- GALLERY WINDOW -->
+
+<div class="modal" id="galleryModal">
+    <button class="cover-close" id="closeGallery">✕</button>
+
+    <div class="gallery-modal-content">
+        <button class="gallery-arrow gallery-prev" id="galleryPrev">‹</button>
+
+        <div class="gallery-image-wrap">
+            <img id="galleryLargeImage" src="" alt="Artwork">
+        </div>
+
+        <div class="gallery-modal-info">
+            <h3 id="galleryImageName"></h3>
+            <p id="galleryImageYear"></p>
+        </div>
+
+        <button class="gallery-arrow gallery-next" id="galleryNext">›</button>
+    </div>
+</div>
+
+<!-- SPIDER -->
+
+<div class="spider" id="spider">
+    <svg viewBox="0 0 50 55" aria-hidden="true">
+        <g stroke="#d52b3d" stroke-width="2.5" stroke-linecap="round" fill="none">
+            <path d="M20 22 9 13 3 17"/>
+            <path d="M18 27 7 27 2 34"/>
+            <path d="M19 32 10 41 5 49"/>
+            <path d="M30 22 41 13 47 17"/>
+            <path d="M32 27 43 27 48 34"/>
+            <path d="M31 32 40 41 45 49"/>
+        </g>
+        <ellipse cx="25" cy="29" rx="10" ry="12" fill="#151518" stroke="#d52b3d" stroke-width="2"/>
+        <circle cx="25" cy="15" r="8" fill="#151518" stroke="#d52b3d" stroke-width="2"/>
+        <circle cx="22" cy="14" r="2" fill="#d52b3d"/>
+        <circle cx="28" cy="14" r="2" fill="#d52b3d"/>
+    </svg>
+</div>
+
+<div class="toast" id="toast"></div>
+<audio id="audio"></audio>
+
+<script>
+// SONG DATA
+
+const songs = [
+    {
+        id:"503",
+        name:"503",
+        year:"2026",
+        new:true,
+        cover:"IMG_20261127_233621_907.jpg",
+        audio:"503.mp3",
+        lyrics:`میگی دیگه زدم قیدتو
+ببین جون چشات رابطمون حیف خب
+میگی کم شده بم حس تو
+چپ سینم میمونه تا ابد اسم تو
+هنو دارم تو کمدم گل خشکتو
+
+برو نده بهم توضیح
+برو نمیخوام بکنی منو توجیه
+هنو دوست دارم ولی برام مردی 
+هنوز دلم برات تنگ میشه ها کلی
+
+اونا حرفای تو نبود زدی حرفا رفیقاتو 
+بگو فروختی لعنتی اخه منو به کیا تو
+بگو داری بهت هرچی دادم کادو
+هیچکی پر نمیکنه لعنتی جاتو
+
+مگه میشه بری یادم
+میگفتی عاشقتم نگو برات فقط سریالم
+مگه میتونه بشکونه دل لعنتیمو چند دفعه یه آدم
+مگه چیکار کردم زدی بهم اون حرفارو نامرد
+
+میگی جدا شدیم بهتره خب حالت
+میگی فراموشت کردم خیلی ساده
+میگی بالاخره شدی تو ام عاشق
+چطور میبره راحت بغلش خوابت
+چطور رفته منو دیوونرو یادت 
+
+از وقتی رفتی تو من همچیمو باختمو
+چون دوست نداشتی بمونی خب یادمو
+از وقتی رفتی دیگه کسی نموند بپرسه این حالمو
+من بعدتو نشدم دیگه آدمو
+از وقتی رفتی شبا همش میای خوابمو
+تو جدا کردی از خودت این راهمو
+
+هنوزم بدی باهامو
+هنوزم ترجیح میدی بهم حتی غریبه هارو
+منه ساده میخواستم بمونم همیشه باتو 
+کل عکسامونو بزن اصلا از ریشه پاک کن
+منو تو دل لعنتیت اصلا همیشه چال کن`
+    },
+    {
+        id:"Engari",
+        name:"Engari",
+        year:"2026",
+        new:false,
+        cover:"ENGARI CO.jpg",
+        audio:"Engari.mp3",
+        lyrics:`غصه نخور انقد رفتنی ان همه
+غصه نخور منو نداری بغلت
+سر رفتارات دیدم اخه چه شبایی صدمه
+غصه نخور اگه دل منم پاچیده خب سرت
+
+غصه نخور اگه رفتم
+غصه نخور اگه نبوسیدیم همو دیگه قلبم 
+اگه نمونده راهی واسه برگشت
+غصه نخور اگه پشیمونی کردی منو ترکم
+غصه نخور اگه نمیشی هیچ چیزی مثل قبلا
+
+انگاری بعدتو شدم یکی دیگه
+انگاری هرچی دیدمم زدم زیرش
+انگار بعد من کردم کرده اونم ک*رت 
+انگاری پر شده دلم ازت کینه
+
+انگاری هیچی مثل قبل نیست 
+انگاری دلت برام تنگ نیست
+اگه الان باهم سردیم
+چون بجا ببخشید باهام کلی لج کردی
+انگاری مهم نیست عددی که دیدیم همو تو تقویم 
+انگاری نمیشه باهم دیگه بخندیم
+
+بعدتو رفیق صمیمیمم شده تاریکی
+دوست دارم کسی حالی نی
+بهت فکر میکنم حتی وقتی بغل یکی دیگه تو خوابیدی
+گیر افتادم پیشت راهی نی
+هرکی دیدتم میگه چقده پاچیدی
+دیگه حالی نی 
+
+باید جمع کنی بری دیگه دیره 
+پیشت بودم هرطوری بگی دیگه دیره 
+بخوای حل کنی همچیو دیره
+انقد تونی زدن بخوای الان نجاتمم بدی دیگه دیره 
+دارم ازت کینه 
+با کی میزنی تو زیرش
+پره دوده الان سینه
+دیگه دیره
+واسه پشیمونی الان دیگه دیره
+
+دیوونه شدم انگار دستامو ول کردی
+میمونه پیشم رازایی که باهم دوتایی چال کردیم
+تو که میگفتی نمیتونه بیاد بین ما هرکی
+پع چرا من اینجا مست پاره تو با یکی دیگه رفتی س*س کردی
+
+بهت دادم فرصت زیاد شدی پرو تر هی
+من اخم میکردم تو جمع ولی بغلتو خل بودم بچ
+نمیتونم مثل تو باشم بزنم راحت دل لعنتیتو بشکونمش
+کاش میشد دوباره بتونم دوتا چشای نازتو بیام ببوسمش`
+    },
+    {
+        id:"Fake",
+        name:"Fake",
+        year:"2026",
+        new:false,
+        cover:"FAKE CO.jpg",
+        audio:"Fake.mp3",
+        lyrics:`کردی اشتباه زیاد
+من دوست داشتم ولی تمومی نداشت انگار ج*نده بازیت
+هی شد این عشق ما سیاهو
+مثل ما میاد نه
+حس ما نی لاو 
+یه زمان میخواستم تو کنارم باشی 
+ولی زندگی مثل این قصه ها نیا
+کردی تو اشتباه زیاد بچ
+
+هنو بم حسات کپه
+خرابشه کل این تهران سرت
+هنو بم حسات کپه 
+من میرم یجا دیگه پیدام نشه
+رسیدم امسال تهش
+من لعنتی شدم از چشمات زده
+اخه دوست داشتم بود فیک بام چتت تو
+کی بجام تست کرد لبتو
+
+گفتم بپرم میشی تو بال پروازم
+من همیشه همراهتم 
+من همیشه همراهتم
+حتی بری از یادمو
+بشی بد بامم
+تا بری تنهاشم
+من دوست دارم هرچی بگی دربارم
+من همیشه همراهتم 
+من همیشه همراهتم
+
+حالم داغون ترینه 
+دید دوسش دارم رفت با اون پریدش
+اون دلت واقعا پلیده
+بت این همه عشق دادم بازم ندیدش
+برمیگردی ولی این دل لعنتیم راحت کپیده
+بهت گفتم اون دختر خوبو از یادم نگیرش
+
+یبار برگرد به اولین خاطرمون 
+چیشد بگا رفتش رابطمون 
+هستم لعنتی من یادت هنو
+رفتی اون سر دریا زیاده فاصلمون
+
+گذاشتی رو سینم کلت
+تو روتینت بود کنی کوچیکم یه دور
+تا رفتی رو فیس من زودی خنده مردو
+بودی بچه تخس
+ولی در میاد یه روزی اشکتو
+
+من ترسیدم
+هرچی شد انداختی تقصیرم
+که اینطور به همه خب بدبینم
+
+دارم میشم هرروز تنها تر
+به جون چشات ک*ری رد دادم
+نیستی به کی بگم حرفامم
+تو دلم درد دارم`
+    },
+    {
+        id:"Yadegariat",
+        name:"Yadegariat",
+        year:"2026",
+        new:false,
+        cover:"Picsart_26-11-24_20-05-02-273.jpg",
+        audio:"Arisha - Yadegariat.mp3",
+        lyrics:`معلومه خنده های فیکت
+لیاقت نداشتی من دادم هرروز عشق بت
+باز یاده توعه هنو دلم نصفش
+شنیدم انقد گریه کردی  دیگه ب*گا رفته چشمت
+
+برو نمیخوام بشنوم دیگه صداتو من 
+نمیخوام چشاتو من
+ناز نگاتو نه
+کاش بودیم بجای هم
+میشم ستاره تش
+یه روز پر میزنم میرم از این حصار ترس
+
+برو از حرفات بیزارم
+میگی عاشقتم ولی تنهات میزارم
+بهم زنگ زدی دیدی اشکات میبارن
+حس توی دستات نی یادم
+یجوری میخورم تا خود فرداش میپاچم
+
+اگه تو خیابون دیدیم همو
+اگه جایی جلوت پیچیدمو
+اگه دیدی یهو پیوی منو
+باهام حرف نزن که حالم میشه ک*ری ترو
+
+مرا ببوس بره اخرین بار
+بازم یه روز دیدمت شاید اینجا
+نری از یادم اینبار
+توی دنیای بعدیمون بازم باهمیم ما
+
+همش دنبال بهونه بودیا
+گفتم بهت میاد تیشرتامو کل هودیام
+هنو تو کمدم مونده کل یادگاریات
+هنو عکسمونم تو اتاقم مونده رو دیوار
+
+اگه تو خیابون دیدیم همو
+اگه جایی جلوت پیچیدمو
+اگه دیدی بهو پیوی منو
+باهام حرف نزن که حالم میشه ک*ری ترو`
+    },
+    {
+        id:"Dark heart",
+        name:"Dark heart",
+        year:"2026",
+        new:false,
+        cover:"Picsart_26-11-24_20-05-02-273.jpg",
+        audio:"Arisha - Dark Heart.mp3",
+        lyrics:`برو همه کارات فله 
+برو برو پیش همون آدمای دورت
+برو برو هرچی که شد دیگه پای خودت
+من که دوست داشتم رفیقات میکردن همش پرت
+برو همون چاقالا بگ*ان تو مخت
+
+گفتم یه روز میری قول میدم بهت
+اینو من قول میدت بهت
+یه روزی صبح میرم دلت
+برام تنگ میشه و از این اشکا پر میشن چشت
+اینو من قول میدم بهت
+یه روزی همه میان گل میدن بهم
+
+دیگه تخته کردم در دلمو
+دیگه نمیبینی گولتو بخورم سریع بچه بشمو
+چون کلی در اوردی اشک چشمو
+دیگه محاله جایی با توعه هرزه برمو
+
+زدی به پیکش 
+من انقد دوست داشتم حتی 
+اومدش رفیقت چشمش در
+حست کپه 
+بچ اسمت پخش
+من میخواستم پیشم وقتی فیمس شم
+
+اگه در اومد اشکت زرتی زنگ نزن بچ
+ندارم حسی بت اصلا بچ
+دلم نی پیگیرت
+شدی فیسی خب عوض بچ
+
+هرجا موندی تنها باز نیوفت یادم
+چون از سردیت دلم من یخ زد 
+شبا تو برفا برد منم خوابم
+چشم به عکسامون دل لعنتیم گرف بازم
+میشم بستری یه شب اونقد بکنم تا مست 
+
+دلم داره میشه دارک کلی خونه
+دلم داره میشه دارک ولی خوبه
+چشام داره میره خواب
+خیابون شده برام خونه
+دلم داره میشه دارک نمیشه خوشحال باشم آخه مگه زوره
+
+هرکی بد میگفتن ازت پشتت بودم 
+تو گولم زدی چون که چشات برام کیری خوشگل بودن
+تو دستم پیک توی قلبم سوزن
+یا هر شب تو اشک یا مستم تو لک
+هی میشه بدتر مودم
+
+میوفته میسکال ازت 
+من قلبم میشکنه بیست بار فقط
+تو بدجنس بودیو دلم میخواد بدم دیس لاو همش
+اون برام هیچکار نکرد و خر نمیشم سرش اینبار منم
+
+هی میرفت نگات هرز
+نیومد صدام در 
+تو نیستی میکنم با چشات مست
+بعد سه کام حبس 
+من دیدم با این چشام یبار مرگ
+
+دیگه نمیتونم بهت بدم فرصت
+تو که هیچ از کل آدما من خوردم
+من که جونمم میدادم چرا بد میگی هی پشتم
+هرچقد عاشقت بودم تو دلم کشتم
+هرکی اومد پیشم صبح رفتش
+
+دلم داره میشه دارک کلی خونه
+دلم داره میشه دارک ولی خوبه
+چشام داره میره خواب
+خیابون شده برام خونه
+دلم داره میشه دارک نمیشه خوشحال باشم آخه مگه زوره`
+    },
+    {
+        id:"Negaran Nabash",
+        name:"Negaran Nabash",
+        year:"2026",
+        new:false,
+        cover:"Picsart_26-11-24_20-05-02-273.jpg",
+        audio:"Arisha - Negaran Nabash.mp3",
+        lyrics:`نگران نباش من یادت هستم
+نگران نباش از پیشت رفتم
+زنگ بزن بهم دلت گرفت هروقت
+نگران نباش هرچی شد قلبم 
+حالمون بدتر و بدتر
+
+منو یادت نره ها
+کسی گفت بوس بهت بجا من خوابت نره ها
+دلم قول داده بهم بعدت عاشق نشه ها
+منو یادت نره ها
+تنگ میشه دلم بره ما
+منو یادت نره ها
+
+حرفامو بگم به کی من
+نیستی پیک میزنم بی جنبه میشم
+هی بازم میریزم 
+دست خودم نی من اخر میمیرم
+
+این دلم طاقت نداره 
+یادت میمونم حتی بگذره اسممو یادت نباشه 
+نشنوم حالت خرابه 
+که بد میشه حالم این دلم نشد بهت عاشق نباشه
+
+بی تو تنها شدم 
+چقدر بزنم اخه حرف با خودم
+همش ببینی لای دردام گمم
+ریختم تو خودم از اشکام پرم
+چقدر شده برام فردام مزخرف
+
+چشمامو شبنم زدش 
+چقدر شکست اخه قلبم سرت
+کلی دلم پر بود ولی حرف نمیزدم اوضاع بدتر نشه 
+برو بهم سردرد نده
+من عادت دارم انقد رفتن همه
+
+اخه قربون لبخندات
+دادی تو خب توی دستم دراگ
+آدما هرروز یه رنگن بات 
+میشه بد هرروز هی سردادت
+
+بی تو با دنیا غریبم
+بی تو من رویا ندیدم
+میداد اون چشمات فریبممم
+بی تو من تنها ترینم
+
+بودم لاولی فن تو 
+اخه خورد شدم دوباره تو ساختی منو خب
+میگن اشک نریز کلی اخه تایم میبره خب
+دیگه چیزی نمونده برا من باختم همرو
+
+حتی یادت میمونم تو آسمون و زمین
+هنوز دوست دارم اخه عاشقونه ترین شکل
+هنوز آرزوی منی
+کاش بشه ببینمت دوباره تو زندگی بعدیم باز
+بودم بچگونه ترین بات
+
+بی تو با دنیا غریبم
+بی تو من رویا ندیدم
+میداد اون چشمات فریبممم
+بی تو من تنها ترینم
+
+چرا انقد بدجنسی بام
+تو دوستم داشتی این نامردا کردن با قلبت چیکار
+من دیگه از حرفات بیزارم
+مهم نی کل شب اشکام میبارن
+انقدم زدم که فرداش نی یادم 
+
+چرا کابوسام تموم نمیشه
+ول کنم نیست از پلوم نمیره
+من خوشحال میکردمش
+کاری کرد اشک این چشام بریزه 
+انقد برات میخونم این صدام بگیره
+
+من مست چشاتم
+دلمو آتیش میرد آخه بغض صداتم
+هنوزم محو نگاتم
+کاش میشد بغلت یه لحظه بخوابم 
+
+دادی بم لاو بعد 
+زدی بم باز
+باتو میره تایمم سریع هی ف*اک
+غریبه ایم ما
+یهو میرم غیب میشم همین امسال
+زدیم هی دراگ باهم زدیم هی لاین
+من دوست داشتم بی لیاقت ترین ای لاو 
+
+بی تو با دنیا غریبم
+بی تو من رویا ندیدم
+میداد اون چشمات فریبممم
+بی تو من تنها ترینم`
+    },
+    {
+        id:"Hanoo",
+        name:"Hanoo",
+        year:"2026",
+        new:false,
+        cover:"Picsart_26-11-24_20-05-02-273.jpg",
+        audio:"Arisha - Hanoo.mp3",
+        lyrics:`تا گفتی تمومه همچی لرزید دلمو
+اشکام ریخت سر همون که نمیزاشت غمگین بشم
+حرفات به دلم بد نیش میزدو 
+برعکس چشات منو تسخیر میکرد
+دردش کمتر بود اگه چپ سینمو باشمشیر میزدو
+نمیگفت خوشحاله همچین بی من
+
+هنوز میخوامت ک*رم تو ریسکاش
+هنوز میخوامت با اینکه جوابی ندیدم تکست دادم بهت 20 بار
+هنوز میخوامت با اینکه تو دل تو اصلا نیست لاو
+بدون سر توعه یه روز با گلاک پاچیده گیجگام
+هنوز میخوامت تورو بی وجدان 
+
+منو میدیدی میزدش چشات برق
+میشدم ساعتا تو اون نگات غرق هی
+دختر سرتو همچیم به باد رفت 
+کلی صدات زدم اومد صدام بند
+انقد خاطره داریم که دارم از کل این تهران ترس
+
+بی تو به کابوسام همش غلبه سخته
+نباشم با کیا میخوای بپیچی خب آخر هفته
+شدم با همه سرد 
+این روانی جونش به خنده هات وصله
+باورش تلخ که فکر میکنم همش چجوری رفتش
+شدم باهمه بد 
+چون این دیوونه سرت میکردش با همه جنگ
+
+هنو هرجا که میرَم ، یه گوشه تنها میشینم
+هنو هرجایى بى من ، تاثیرِشو میبینم
+هنو ، هر کى که میشناسَتِتو ، تحویل میگیرم
+هنو ، اگه بِهِم بِگَن واقعاً رفتى ، میمیرم`
+    }
+];
+
+const audio=document.getElementById("audio");
+const musicList=document.getElementById("musicList");
+const player=document.getElementById("player");
+const playerTitle=document.getElementById("playerTitle");
+const playerCover=document.getElementById("playerCover");
+const mainPlay=document.getElementById("mainPlay");
+const progress=document.getElementById("progress");
+const modal=document.getElementById("lyricsModal");
+const coverModal=document.getElementById("coverModal");
+const largeCover=document.getElementById("largeCover");
+const spider=document.getElementById("spider");
+const searchInput=document.getElementById("songSearch");
+const clearSearch=document.getElementById("clearSearch");
+const noResults=document.getElementById("noResults");
+const trackPage=document.getElementById("trackPage");
+const musicSection=document.getElementById("musicSection");
+const toast=document.getElementById("toast");
+
+let currentSong=null;
+let activeTrackPage=null;
+let toastTimer=null;
+let repeatMode=0;
+
+const repeatButton=document.getElementById("repeatButton");
+const volumeControl=document.getElementById("volumeControl");
+const playerExpand=document.getElementById("playerExpand");
+
+
+// TOAST MESSAGE
+
+function showToast(message){
+    toast.textContent=message;
+    toast.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer=setTimeout(()=>toast.classList.remove("show"),2200);
+}
+
+
+// AUDIO VISUALIZER
+
+const ambientCanvas=document.getElementById("ambientCanvas");
+const ambientCtx=ambientCanvas.getContext("2d");
+const waveCanvas=document.getElementById("audioWave");
+const waveCtx=waveCanvas.getContext("2d");
+
+let audioContext=null;
+let analyser=null;
+let audioSource=null;
+let frequencyData=null;
+let visualAnimation=null;
+let particles=[];
+let screenWidth=window.innerWidth;
+let screenHeight=window.innerHeight;
+
+const waveWidth=240;
+const waveHeight=36;
+
+
+// RESIZE CANVASES
+
+function resizeVisualCanvases(){
+    const ratio=Math.min(window.devicePixelRatio||1,2);
+
+    screenWidth=window.innerWidth;
+    screenHeight=window.innerHeight;
+
+    ambientCanvas.width=screenWidth*ratio;
+    ambientCanvas.height=screenHeight*ratio;
+    ambientCtx.setTransform(ratio,0,0,ratio,0,0);
+
+    waveCanvas.width=waveWidth*ratio;
+    waveCanvas.height=waveHeight*ratio;
+    waveCtx.setTransform(ratio,0,0,ratio,0,0);
+
+    createParticles();
+}
+window.addEventListener("resize",resizeVisualCanvases);
+
+
+// CREATE RED PARTICLES
+
+function createParticles(){
+    particles=[];
+
+    for(let i=0;i<110;i++){
+        particles.push({
+            x:Math.random()*screenWidth,
+            y:Math.random()*screenHeight,
+            radius:Math.random()*2.1+.65,
+            speedX:(Math.random()-.5)*.55,
+            speedY:(Math.random()-.5)*.55,
+            opacity:Math.random()*.65+.25,
+            phase:Math.random()*Math.PI*2
+        });
+    }
+}
+
+
+// CONNECT AUDIO TO ANALYSER
+
+function prepareAudioVisualizer(){
+    try{
+        if(!audioContext){
+            const AudioContextClass=window.AudioContext||window.webkitAudioContext;
+            if(!AudioContextClass)return;
+
+            audioContext=new AudioContextClass();
+            analyser=audioContext.createAnalyser();
+            analyser.fftSize=256;
+            analyser.smoothingTimeConstant=.82;
+
+            audioSource=audioContext.createMediaElementSource(audio);
+            audioSource.connect(analyser);
+            analyser.connect(audioContext.destination);
+
+            frequencyData=new Uint8Array(analyser.frequencyBinCount);
+        }
+
+        if(audioContext.state==="suspended"){
+            audioContext.resume().catch(()=>{});
+        }
+    }catch(error){
+        console.error("Audio Visualizer:",error);
+    }
+}
+
+
+// DRAW PARTICLES
+
+function drawParticles(time){
+    ambientCtx.clearRect(0,0,screenWidth,screenHeight);
+
+    particles.forEach(particle=>{
+        particle.x+=particle.speedX;
+        particle.y+=particle.speedY;
+
+        if(particle.x<0)particle.x=screenWidth;
+        if(particle.x>screenWidth)particle.x=0;
+        if(particle.y<0)particle.y=screenHeight;
+        if(particle.y>screenHeight)particle.y=0;
+
+        const pulse=.65+Math.sin(time*.001+particle.phase)*.35;
+
+        ambientCtx.beginPath();
+        ambientCtx.arc(particle.x,particle.y,particle.radius,0,Math.PI*2);
+
+        ambientCtx.fillStyle=
+            `rgba(232, 39, 62, ${particle.opacity*pulse})`;
+
+        ambientCtx.shadowColor="#ff304d";
+        ambientCtx.shadowBlur=17;
+        ambientCtx.fill();
+    });
+
+    ambientCtx.shadowBlur=0;
+}
+
+
+// DRAW AUDIO WAVE
+// این تابع بدون هیچ تغییری از کد اصلی نگه داشته شده است.
+
+function drawAudioWave() {
+
+    waveCtx.clearRect(0, 0, waveWidth, waveHeight);
+
+    if (analyser && frequencyData) {
+        analyser.getByteFrequencyData(frequencyData);
+    }
+
+    const bars = 42;
+    const centerY = waveHeight / 2;
+    const barWidth = 2.5;
+    const gap = 3;
+
+    const totalWidth = bars * (barWidth + gap);
+    const startX = (waveWidth - totalWidth) / 2;
+
+    const gradient = waveCtx.createLinearGradient(0, 0, 0, waveHeight);
+
+    gradient.addColorStop(0, "#ff5368");
+    gradient.addColorStop(0.5, "#d52b3d");
+    gradient.addColorStop(1, "#761522");
+
+    waveCtx.fillStyle = gradient;
+    waveCtx.shadowColor = "#d52b3d";
+    waveCtx.shadowBlur = 10;
+
+    for (let i = 0; i < bars; i++) {
+
+        let value = 0;
+
+        if (frequencyData) {
+
+            const position =
+                Math.abs(i - (bars - 1) / 2) / ((bars - 1) / 2);
+
+            const index = Math.floor(
+                position * (frequencyData.length - 1)
+            );
+
+            value = frequencyData[index] / 255;
+
+        }
+
+        const height = 2 + value * 25;
+        const x = startX + i * (barWidth + gap);
+
+        waveCtx.fillRect(
+            x,
+            centerY - height / 2,
+            barWidth,
+            height
+        );
+
+    }
+
+    waveCtx.shadowBlur = 0;
+
+}
+
+
+// REACTIVE AMBIENT LIGHT
+
+function updateAmbientLight(){
+    if(!analyser||!frequencyData)return;
+
+    analyser.getByteFrequencyData(frequencyData);
+
+    let total=0;
+    for(let i=0;i<frequencyData.length;i++)total+=frequencyData[i];
+
+    const average=total/frequencyData.length/255;
+    const power=.16+average*.55;
+
+    document.documentElement.style.setProperty(
+        "--ambient-power",
+        power.toFixed(3)
+    );
+}
+
+
+// ANIMATION LOOP
+
+function animateVisuals(time){
+    if(audio.paused||audio.ended){
+        stopVisuals();
+        return;
+    }
+
+    drawParticles(time);
+    drawAudioWave();
+    updateAmbientLight();
+
+    visualAnimation=requestAnimationFrame(animateVisuals);
+}
+
+
+// START VISUALS
+
+function startVisuals(){
+    ambientCanvas.classList.add("active");
+    waveCanvas.classList.add("active");
+    player.classList.add("playing");
+
+    if(visualAnimation===null){
+        visualAnimation=requestAnimationFrame(animateVisuals);
+    }
+}
+
+
+// STOP VISUALS
+
+function stopVisuals(){
+    ambientCanvas.classList.remove("active");
+    waveCanvas.classList.remove("active");
+    player.classList.remove("playing");
+
+    document.documentElement.style.setProperty("--ambient-power",".25");
+
+    if(visualAnimation!==null){
+        cancelAnimationFrame(visualAnimation);
+        visualAnimation=null;
+    }
+
+    ambientCtx.clearRect(0,0,screenWidth,screenHeight);
+    waveCtx.clearRect(0,0,waveWidth,waveHeight);
+}
+
+
+// BUILD SONG LIST
+
+function showSongs(list=songs){
+    musicList.innerHTML="";
+
+    list.forEach(song=>{
+        const card=document.createElement("div");
+        card.className="song";
+
+        card.innerHTML=`
+            <img class="cover" src="${song.cover}" alt="${song.name}" loading="lazy">
+
+            <div class="song-info">
+                <h3>
+                    ${song.name}
+                    ${song.new?'<span class="new">NEW</span>':''}
+                </h3>
+                <p>ARISHA · SINGLE · ${song.year}</p>
+            </div>
+
+            <div class="actions">
+                <button class="play">▶</button>
+                <button class="lyrics-button">Lyrics</button>
+                <button class="download-button">Download</button>
+                <button class="share">↗</button>
+                <button class="copy">Copy</button>
+            </div>
+        `;
+
+        card.querySelector(".cover").addEventListener("click",()=>openCover(song.id));
+        card.querySelector(".song-info h3").addEventListener("click",()=>openTrackPage(song.id));
+        card.querySelector(".play").addEventListener("click",()=>playSong(song.id));
+        card.querySelector(".lyrics-button").addEventListener("click",()=>showLyrics(song.id));
+        card.querySelector(".download-button").addEventListener("click",event=>downloadSong(song.id,event.currentTarget));
+        card.querySelector(".share").addEventListener("click",()=>shareSong(song.id));
+        card.querySelector(".copy").addEventListener("click",()=>copySongLink(song.id));
+
+        musicList.appendChild(card);
+    });
+
+    noResults.classList.toggle("show",list.length===0);
+    observeSongs();
+}
+
+
+// LIVE SEARCH
+
+function normalizeSearchText(value){
+    return String(value)
+        .toLowerCase()
+        .replace(/ي/g,"ی")
+        .replace(/ك/g,"ک")
+        .replace(/\s+/g," ")
+        .trim();
+}
+
+function searchSongs(){
+    const query=normalizeSearchText(searchInput.value);
+    clearSearch.classList.toggle("show",query.length>0);
+
+    if(!query){
+        showSongs(songs);
+        return;
+    }
+
+    const filteredSongs=songs.filter(song=>{
+        const name=normalizeSearchText(song.name);
+        const lyrics=normalizeSearchText(song.lyrics);
+        const id=normalizeSearchText(song.id);
+
+        return name.includes(query)||lyrics.includes(query)||id.includes(query);
+    });
+
+    showSongs(filteredSongs);
+}
+
+searchInput.addEventListener("input",searchSongs);
+
+clearSearch.addEventListener("click",function(){
+    searchInput.value="";
+    searchSongs();
+    searchInput.focus();
+});
+
+
+// SCROLL REVEAL
+
+function observeSongs(){
+    const songCards=document.querySelectorAll(".song:not(.visible)");
+
+    if(!("IntersectionObserver" in window)){
+        songCards.forEach(card=>card.classList.add("visible"));
+        return;
+    }
+
+    const observer=new IntersectionObserver((entries,obs)=>{
+        entries.forEach(entry=>{
+            if(entry.isIntersecting){
+                entry.target.classList.add("visible");
+                obs.unobserve(entry.target);
+            }
+        });
+    },{threshold:.08});
+
+    songCards.forEach(card=>observer.observe(card));
+}
+
+function setupScrollReveal(){
+    const elements=document.querySelectorAll(".reveal");
+
+    if(!("IntersectionObserver" in window)){
+        elements.forEach(element=>element.classList.add("revealed"));
+        return;
+    }
+
+    const observer=new IntersectionObserver((entries,obs)=>{
+        entries.forEach(entry=>{
+            if(entry.isIntersecting){
+                entry.target.classList.add("revealed");
+                obs.unobserve(entry.target);
+            }
+        });
+    },{threshold:.08});
+
+    elements.forEach(element=>observer.observe(element));
+}
+
+
+// PLAY SONG
+
+function playSong(id){
+    const song=songs.find(s=>s.id===id);
+    if(!song)return;
+
+    if(currentSong&&currentSong.id===id){
+        if(audio.paused){
+            prepareAudioVisualizer();
+            audio.play().catch(()=>{});
+        }else{
+            audio.pause();
+        }
+        return;
+    }
+
+    currentSong=song;
+    audio.loop=(repeatMode===2);
+    audio.src=song.audio;
+    audio.load();
+
+    playerTitle.textContent=song.name;
+    playerCover.src=song.cover;
+    progress.value=0;
+
+    prepareAudioVisualizer();
+
+    audio.play().catch(()=>{
+        alert("پخش آهنگ انجام نشد. آدرس و نام فایل آهنگ را بررسی کن.");
+    });
+}
+
+
+// MAIN PLAYER BUTTON
+
+mainPlay.onclick=function(){
+    if(!currentSong){
+        playSong(songs[0].id);
+        return;
+    }
+
+    if(audio.paused){
+        prepareAudioVisualizer();
+        audio.play().catch(()=>{});
+    }else{
+        audio.pause();
+    }
+};
+
+
+// PREVIOUS AND NEXT
+
+function playNextTrack(){
+    if(!currentSong){
+        playSong(songs[0].id);
+        return;
+    }
+
+    const index=songs.findIndex(song=>song.id===currentSong.id);
+
+    if(index===songs.length-1&&repeatMode===0){
+        audio.pause();
+        audio.currentTime=0;
+        progress.value=0;
+        return;
+    }
+
+    const nextIndex=(index+1)%songs.length;
+    playSong(songs[nextIndex].id);
+}
+
+function playPreviousTrack(){
+    if(!currentSong){
+        playSong(songs[0].id);
+        return;
+    }
+
+    const index=songs.findIndex(song=>song.id===currentSong.id);
+
+    if(index===0&&repeatMode===0){
+        audio.currentTime=0;
+        return;
+    }
+
+    const previousIndex=(index-1+songs.length)%songs.length;
+    playSong(songs[previousIndex].id);
+}
+
+document.getElementById("nextTrack").addEventListener("click",playNextTrack);
+document.getElementById("previousTrack").addEventListener("click",playPreviousTrack);
+
+
+// REPEAT MODE
+
+repeatButton.addEventListener("click",function(){
+    repeatMode=(repeatMode+1)%3;
+    audio.loop=(repeatMode===2);
+
+    if(repeatMode===0){
+        repeatButton.textContent="↻";
+        repeatButton.title="Repeat: Off";
+        repeatButton.classList.remove("active");
+        showToast("تکرار خاموش");
+    }
+
+    if(repeatMode===1){
+        repeatButton.textContent="↻";
+        repeatButton.title="Repeat: All";
+        repeatButton.classList.add("active");
+        showToast("تکرار همه آهنگ‌ها");
+    }
+
+    if(repeatMode===2){
+        repeatButton.textContent="↻¹";
+        repeatButton.title="Repeat: One";
+        repeatButton.classList.add("active");
+        showToast("تکرار همین آهنگ");
+    }
+});
+
+
+// VOLUME
+
+volumeControl.addEventListener("input",function(){
+    audio.volume=Number(volumeControl.value);
+});
+audio.volume=1;
+
+
+// MOBILE PLAYER EXPANSION
+
+playerExpand.addEventListener("click",function(){
+    player.classList.toggle("mobile-expanded");
+
+    playerExpand.textContent=
+        player.classList.contains("mobile-expanded")?"×":"⛶";
+});
+
+playerCover.addEventListener("click",function(){
+    if(window.innerWidth<=600){
+        player.classList.add("mobile-expanded");
+        playerExpand.textContent="×";
+    }
+});
+
+
+// PLAY AND PAUSE EVENTS
+
+audio.onplay=function(){
+    mainPlay.textContent="Ⅱ";
+    startVisuals();
+};
+
+audio.onpause=function(){
+    mainPlay.textContent="▶";
+    stopVisuals();
+};
+
+
+// LYRICS MODAL
+
+function showLyrics(id){
+    const song=songs.find(s=>s.id===id);
+    if(!song)return;
+
+    document.getElementById("lyricsTitle").textContent="Lyrics - "+song.name;
+    document.getElementById("lyricsText").textContent=song.lyrics;
+
+    modal.classList.add("show");
+}
+
+document.getElementById("closeModal").onclick=function(){
+    modal.classList.remove("show");
+};
+
+modal.onclick=function(event){
+    if(event.target===modal)modal.classList.remove("show");
+};
+
+
+// COVER ZOOM
+
+function openCover(id){
+    const song=songs.find(s=>s.id===id);
+    if(!song)return;
+
+    largeCover.src=song.cover;
+    largeCover.alt=song.name;
+    coverModal.classList.add("show");
+}
+
+function openCurrentTrackCover(){
+    if(activeTrackPage)openCover(activeTrackPage);
+}
+
+document.getElementById("closeCover").onclick=function(){
+    coverModal.classList.remove("show");
+};
+
+coverModal.onclick=function(event){
+    if(event.target===coverModal)coverModal.classList.remove("show");
+};
+
+
+// LOST MEMORIES GALLERY
+
+const galleryGrid=document.getElementById("galleryGrid");
+const galleryModal=document.getElementById("galleryModal");
+const galleryLargeImage=document.getElementById("galleryLargeImage");
+const galleryImageName=document.getElementById("galleryImageName");
+const galleryImageYear=document.getElementById("galleryImageYear");
+
+const memoriesIntro=document.getElementById("memoriesIntro");
+const memoriesGridWrap=document.getElementById("memoriesGridWrap");
+
+let currentGalleryIndex=0;
+
+function openMemories(){
+    memoriesGridWrap.classList.add("open");
+
+    setTimeout(()=>{
+        memoriesGridWrap.scrollIntoView({
+            behavior:"smooth",
+            block:"nearest"
+        });
+    },80);
+}
+
+function closeMemories(){
+    memoriesGridWrap.classList.remove("open");
+}
+
+memoriesIntro.addEventListener("click",openMemories);
+
+memoriesIntro.addEventListener("keydown",function(event){
+    if(event.key==="Enter"||event.key===" "){
+        event.preventDefault();
+        openMemories();
+    }
+});
+
+document.getElementById("closeMemoriesGrid").addEventListener("click",closeMemories);
+
+function buildGallery(){
+    galleryGrid.innerHTML="";
+
+    songs.forEach((song,index)=>{
+        const item=document.createElement("div");
+        item.className="gallery-item";
+
+        item.innerHTML=`
+            <img src="${song.cover}" alt="${song.name}" loading="lazy">
+            <div class="gallery-caption">
+                <strong>${song.name}</strong>
+                <span>${song.year}</span>
+            </div>
+        `;
+
+        item.addEventListener("click",()=>openGalleryImage(index));
+        galleryGrid.appendChild(item);
+    });
+}
+
+function openGalleryImage(index){
+    currentGalleryIndex=index;
+    updateGalleryImage();
+    galleryModal.classList.add("show");
+}
+
+function updateGalleryImage(){
+    const song=songs[currentGalleryIndex];
+
+    galleryLargeImage.src=song.cover;
+    galleryLargeImage.alt=song.name;
+    galleryImageName.textContent=song.name;
+    galleryImageYear.textContent="ARISHA · "+song.year;
+}
+
+function nextGalleryImage(){
+    currentGalleryIndex=(currentGalleryIndex+1)%songs.length;
+    updateGalleryImage();
+}
+
+function previousGalleryImage(){
+    currentGalleryIndex=(currentGalleryIndex-1+songs.length)%songs.length;
+    updateGalleryImage();
+}
+
+document.getElementById("galleryNext").addEventListener("click",nextGalleryImage);
+document.getElementById("galleryPrev").addEventListener("click",previousGalleryImage);
+
+document.getElementById("closeGallery").addEventListener("click",function(){
+    galleryModal.classList.remove("show");
+});
+
+galleryModal.addEventListener("click",function(event){
+    if(event.target===galleryModal)galleryModal.classList.remove("show");
+});
+
+
+// GALLERY TOUCH SWIPE
+
+let galleryTouchStartX=0;
+let galleryTouchEndX=0;
+
+galleryModal.addEventListener("touchstart",function(event){
+    galleryTouchStartX=event.changedTouches[0].screenX;
+},{passive:true});
+
+galleryModal.addEventListener("touchend",function(event){
+    galleryTouchEndX=event.changedTouches[0].screenX;
+    const difference=galleryTouchEndX-galleryTouchStartX;
+
+    if(Math.abs(difference)<45)return;
+
+    if(difference>0)previousGalleryImage();
+    else nextGalleryImage();
+},{passive:true});
+
+
+// CLOSE MODALS WITH ESCAPE + GALLERY KEYBOARD
+
+document.addEventListener("keydown",function(event){
+    if(event.key==="Escape"){
+        modal.classList.remove("show");
+        coverModal.classList.remove("show");
+        galleryModal.classList.remove("show");
+        player.classList.remove("mobile-expanded");
+        playerExpand.textContent="⛶";
+    }
+
+    if(galleryModal.classList.contains("show")){
+        if(event.key==="ArrowRight")previousGalleryImage();
+        if(event.key==="ArrowLeft")nextGalleryImage();
+    }
+});
+
+
+// TRACK URL
+
+function getSongURL(id){
+    return location.origin+location.pathname+"#"+encodeURIComponent(id);
+}
+
+
+// COPY TRACK LINK
+
+async function copySongLink(id){
+    const url=getSongURL(id);
+
+    try{
+        if(navigator.clipboard&&window.isSecureContext){
+            await navigator.clipboard.writeText(url);
+        }else{
+            const temp=document.createElement("textarea");
+            temp.value=url;
+            temp.style.position="fixed";
+            temp.style.opacity="0";
+            document.body.appendChild(temp);
+            temp.select();
+
+            const copied=document.execCommand("copy");
+            temp.remove();
+
+            if(!copied)throw new Error("Copy failed");
+        }
+
+        showToast("لینک آهنگ کپی شد.");
+    }catch(error){
+        prompt("لینک آهنگ:",url);
+    }
+}
+
+
+// SHARE TRACK
+
+function shareSong(id){
+    const url=getSongURL(id);
+
+    if(navigator.share){
+        navigator.share({
+            title:"ARISHA - "+id,
+            url:url
+        }).catch(()=>{});
+    }else{
+        copySongLink(id);
+    }
+}
+
+
+// INDIVIDUAL TRACK PAGE
+
+function openTrackPage(id,updateAddress=true){
+    const song=songs.find(s=>s.id===id);
+    if(!song)return;
+
+    activeTrackPage=id;
+
+    document.getElementById("trackCover").src=song.cover;
+    document.getElementById("trackCover").alt=song.name;
+    document.getElementById("trackName").textContent=song.name;
+    document.getElementById("trackYear").textContent="ARISHA · SINGLE · "+song.year;
+    document.getElementById("trackLyrics").textContent=song.lyrics;
+
+    document.getElementById("trackPlay").onclick=()=>playSong(song.id);
+    document.getElementById("trackLyricsButton").onclick=()=>showLyrics(song.id);
+    document.getElementById("trackDownload").onclick=event=>downloadSong(song.id,event.currentTarget);
+    document.getElementById("trackCopy").onclick=()=>copySongLink(song.id);
+
+    musicSection.style.display="none";
+    trackPage.classList.add("show");
+
+    if(updateAddress){
+        history.pushState({track:id},"","#"+encodeURIComponent(id));
+    }
+
+    window.scrollTo({top:0,behavior:"smooth"});
+}
+
+
+// BACK TO SONG LIST
+
+function closeTrackPage(updateAddress=true){
+    activeTrackPage=null;
+    trackPage.classList.remove("show");
+    musicSection.style.display="";
+
+    if(updateAddress){
+        history.pushState({},"",location.pathname+location.search);
+    }
+
+    window.scrollTo({top:0,behavior:"smooth"});
+}
+
+document.getElementById("trackBack").onclick=()=>closeTrackPage();
+
+window.addEventListener("popstate",function(){
+    let id="";
+
+    try{
+        id=decodeURIComponent(location.hash.slice(1));
+    }catch(error){
+        id=location.hash.slice(1);
+    }
+
+    const song=songs.find(item=>item.id===id);
+
+    if(song)openTrackPage(song.id,false);
+    else closeTrackPage(false);
+});
+
+
+// ID3 UTF-16 ENCODING
+
+function encodeUTF16(text){
+    const bytes=[0xFF,0xFE];
+
+    for(let i=0;i<text.length;i++){
+        const code=text.charCodeAt(i);
+        bytes.push(code&0xFF);
+        bytes.push((code>>8)&0xFF);
+    }
+
+    return new Uint8Array(bytes);
+}
+
+
+// 32 BIT BIG ENDIAN
+
+function uint32BE(number){
+    return new Uint8Array([
+        (number>>>24)&255,
+        (number>>>16)&255,
+        (number>>>8)&255,
+        number&255
+    ]);
+}
+
+
+// SYNCHSAFE INTEGER
+
+function synchsafe(number){
+    return new Uint8Array([
+        (number>>21)&0x7F,
+        (number>>14)&0x7F,
+        (number>>7)&0x7F,
+        number&0x7F
+    ]);
+}
+
+
+// JOIN BYTE ARRAYS
+
+function joinBytes(parts){
+    const totalLength=parts.reduce((sum,part)=>sum+part.length,0);
+    const result=new Uint8Array(totalLength);
+    let offset=0;
+
+    parts.forEach(part=>{
+        result.set(part,offset);
+        offset+=part.length;
+    });
+
+    return result;
+}
+
+
+// ID3 TEXT FRAME
+
+function makeTextFrame(frameID,text){
+    const textBytes=encodeUTF16(text);
+    const frameSize=uint32BE(textBytes.length);
+
+    const frameHeader=new Uint8Array([
+        ...new TextEncoder().encode(frameID),
+        ...frameSize,
+        0,
+        0
+    ]);
+
+    return joinBytes([
+        frameHeader,
+        new Uint8Array([1]),
+        textBytes
+    ]);
+}
+
+
+// ID3 COVER FRAME
+
+function makePictureFrame(imageBytes,mimeType){
+    const mimeBytes=new TextEncoder().encode(mimeType);
+    const description=new Uint8Array([0]);
+
+    const pictureData=joinBytes([
+        new Uint8Array([0]),
+        mimeBytes,
+        new Uint8Array([0]),
+        new Uint8Array([3]),
+        description,
+        imageBytes
+    ]);
+
+    const frameHeader=new Uint8Array([
+        ...new TextEncoder().encode("APIC"),
+        ...uint32BE(pictureData.length),
+        0,
+        0
+    ]);
+
+    return joinBytes([frameHeader,pictureData]);
+}
+
+
+// REMOVE OLD ID3 TAG
+
+function removeOldID3(bytes){
+    if(
+        bytes.length<10||
+        bytes[0]!==0x49||
+        bytes[1]!==0x44||
+        bytes[2]!==0x33
+    ){
+        return bytes;
+    }
+
+    const size=
+        (bytes[6]<<21)|
+        (bytes[7]<<14)|
+        (bytes[8]<<7)|
+        bytes[9];
+
+    const footerSize=(bytes[5]&0x10)?10:0;
+
+    return bytes.slice(10+size+footerSize);
+}
+
+
+// DOWNLOAD MP3 WITH ARTIST INFO AND COVER
+
+async function downloadSong(id,button){
+    const song=songs.find(s=>s.id===id);
+    if(!song)return;
+
+    if(button){
+        button.disabled=true;
+        button.textContent="Wait...";
+    }
+
+    try{
+        const [audioResponse,coverResponse]=await Promise.all([
+            fetch(song.audio),
+            fetch(song.cover)
+        ]);
+
+        if(!audioResponse.ok||!coverResponse.ok){
+            throw new Error("فایل آهنگ یا کاور پیدا نشد.");
+        }
+
+        const audioBuffer=await audioResponse.arrayBuffer();
+        const coverBlob=await coverResponse.blob();
+        const mimeType=coverBlob.type||"image/jpeg";
+
+        const coverBuffer=new Uint8Array(await coverBlob.arrayBuffer());
+        const originalAudio=removeOldID3(new Uint8Array(audioBuffer));
+
+        const frames=[
+            makeTextFrame("TIT2",song.name),
+            makeTextFrame("TPE1","ARISHA"),
+            makeTextFrame("TALB","ARISHA"),
+            makePictureFrame(coverBuffer,mimeType)
+        ];
+
+        const frameData=joinBytes(frames);
+
+        const tagHeader=new Uint8Array([
+            0x49,0x44,0x33,
+            0x03,
+            0x00,
+            0x00,
+            ...synchsafe(frameData.length)
+        ]);
+
+        const finalAudio=joinBytes([
+            tagHeader,
+            frameData,
+            originalAudio
+        ]);
+
+        const fileBlob=new Blob([finalAudio],{type:"audio/mpeg"});
+        const downloadURL=URL.createObjectURL(fileBlob);
+
+        const link=document.createElement("a");
+        link.href=downloadURL;
+        link.download="ARISHA - "+song.name+".mp3";
+
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+
+        setTimeout(()=>URL.revokeObjectURL(downloadURL),30000);
+
+    }catch(error){
+        console.error(error);
+
+        alert(
+            "دانلود انجام نشد.\n\n"+
+            "اگر سایت را با دوبار کلیک روی index.html باز کرده‌ای، "+
+            "آن را با Live Server اجرا کن.\n\n"+
+            "همچنین مطمئن شو فایل MP3 و کاور در کنار index.html هستند."
+        );
+
+    }finally{
+        if(button){
+            button.disabled=false;
+            button.textContent="Download";
+        }
+    }
+}
+
+
+// AUDIO PROGRESS
+
+audio.ontimeupdate=function(){
+    if(audio.duration){
+        progress.value=(audio.currentTime/audio.duration)*100;
+    }
+};
+
+progress.oninput=function(){
+    if(audio.duration){
+        audio.currentTime=(progress.value/100)*audio.duration;
+    }
+};
+
+
+// AUTO PLAY NEXT SONG + REPEAT MODES
+
+audio.onended=function(){
+    stopVisuals();
+
+    if(!currentSong)return;
+
+    if(repeatMode===1){
+        playNextTrack();
+        return;
+    }
+
+    if(repeatMode===2){
+        audio.currentTime=0;
+        audio.play().catch(()=>{});
+        return;
+    }
+
+    const index=songs.findIndex(song=>song.id===currentSong.id);
+
+    if(index<songs.length-1){
+        playSong(songs[index+1].id);
+    }else{
+        mainPlay.textContent="▶";
+        progress.value=0;
+    }
+};
+
+
+// KEYBOARD SHORTCUTS
+
+document.addEventListener("keydown",function(event){
+    const target=event.target;
+
+    const isTyping=
+        target.tagName==="INPUT"||
+        target.tagName==="TEXTAREA"||
+        target.tagName==="SELECT"||
+        target.isContentEditable;
+
+    if(isTyping)return;
+
+    if(event.code==="Space"){
+        event.preventDefault();
+        mainPlay.click();
+    }
+
+    if(event.key==="ArrowLeft"){
+        if(currentSong&&audio.duration){
+            audio.currentTime=Math.min(audio.duration,audio.currentTime+5);
+        }
+    }
+
+    if(event.key==="ArrowRight"){
+        if(currentSong&&audio.duration){
+            audio.currentTime=Math.max(0,audio.currentTime-5);
+        }
+    }
+});
+
+
+// SPIDER MOVEMENT
+
+let spiderTimer;
+
+window.addEventListener("scroll",function(){
+    spider.classList.add("running");
+
+    const offset=Math.min(window.scrollY*.08,55);
+    spider.style.transform=`translateY(${offset}px)`;
+
+    clearTimeout(spiderTimer);
+
+    spiderTimer=setTimeout(()=>{
+        spider.classList.remove("running");
+    },500);
+});
+
+
+// MIRROR MODE
+
+const mirrorToggle=document.getElementById("mirrorToggle");
+const mirrorTransition=document.getElementById("mirrorTransition");
+const mirrorTransitionText=document.getElementById("mirrorTransitionText");
+const mirrorWhisper=document.getElementById("mirrorWhisper");
+
+let mirrorMode=false;
+let mirrorTransitionBusy=false;
+let whisperTimer=null;
+
+const mirrorMessages=[
+    "I'M STILL HERE.",
+    "NOTHING FEELS THE SAME.",
+    "DON'T LOOK BACK.",
+    "EVERYTHING IS QUIETER HERE.",
+    "SOME THINGS NEVER FADE."
+];
+
+function showMirrorWhisper(){
+    if(!mirrorMode)return;
+
+    const message=mirrorMessages[
+        Math.floor(Math.random()*mirrorMessages.length)
+    ];
+
+    mirrorWhisper.textContent=message;
+    mirrorWhisper.classList.add("show");
+
+    setTimeout(()=>{
+        mirrorWhisper.classList.remove("show");
+    },4500);
+
+    whisperTimer=setTimeout(showMirrorWhisper,18000+Math.random()*12000);
+}
+
+function toggleMirrorMode(){
+    if(mirrorTransitionBusy)return;
+
+    mirrorTransitionBusy=true;
+
+    const entering=!mirrorMode;
+
+    mirrorTransitionText.textContent=entering
+        ?"THERE IS ANOTHER SIDE..."
+        :"RETURNING TO REALITY...";
+
+    mirrorTransition.classList.add("active");
+
+    setTimeout(()=>{
+        mirrorMode=entering;
+        document.body.classList.toggle("mirror-mode",mirrorMode);
+
+        mirrorToggle.textContent=mirrorMode
+            ?"◉ RETURN TO REALITY"
+            :"◉ MIRROR MODE";
+
+        mirrorTransitionText.textContent=mirrorMode
+            ?"WELCOME TO THE OTHER SIDE."
+            :"BACK TO THE ORIGINAL WORLD.";
+
+        if(mirrorMode){
+            clearTimeout(whisperTimer);
+            whisperTimer=setTimeout(showMirrorWhisper,9000);
+        }else{
+            clearTimeout(whisperTimer);
+            mirrorWhisper.classList.remove("show");
+        }
+
+        setTimeout(()=>{
+            mirrorTransition.classList.remove("active");
+            mirrorTransitionBusy=false;
+        },850);
+
+    },750);
+}
+
+mirrorToggle.addEventListener("click",toggleMirrorMode);
+
+
+// CINEMATIC INTRO
+
+const introScreen=document.getElementById("introScreen");
+let introAlreadyShown=false;
+
+try{
+    introAlreadyShown=sessionStorage.getItem("arishaIntroShown")==="yes";
+}catch(error){}
+
+if(introAlreadyShown){
+    introScreen.classList.add("hide");
+}else{
+    setTimeout(()=>{
+        introScreen.classList.add("hide");
+
+        try{
+            sessionStorage.setItem("arishaIntroShown","yes");
+        }catch(error){}
+    },1900);
+}
+
+
+// INITIALIZE SITE
+
+resizeVisualCanvases();
+showSongs();
+buildGallery();
+setupScrollReveal();
+
+playerCover.src=songs[0].cover;
+
+
+// OPEN TRACK PAGE FROM DIRECT LINK — WITHOUT AUTOPLAY
+
+let hashID="";
+
+try{
+    hashID=decodeURIComponent(location.hash.slice(1));
+}catch(error){
+    hashID=location.hash.slice(1);
+}
+
+const requestedSong=songs.find(song=>song.id===hashID);
+
+if(requestedSong){
+    currentSong=requestedSong;
+    playerTitle.textContent=requestedSong.name;
+    playerCover.src=requestedSong.cover;
+    openTrackPage(requestedSong.id,false);
+}
+
+</script>
+</body>
+</html>
+
+
+
+
+
