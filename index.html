@@ -201,7 +201,15 @@ header{
 }
 .clear-search.show{display:block}
 .search-hint{color:#777;font-size:10px;margin:-8px 3px 14px}
-.music-list{display:grid;gap:12px}
+
+/* عرض کادرهای آهنگ در هر دو اندازه صفحه */
+
+.music-list{
+    display:grid;
+    gap:12px;
+    width:94%;
+    margin:0 auto;
+}
 
 .song{
     display:flex;align-items:center;gap:13px;
@@ -244,6 +252,7 @@ header{
 }
 .actions .play{font-size:14px}
 .actions button:active{transform:scale(.94)}
+.actions button:disabled{opacity:.65;cursor:wait;transform:none}
 .no-results{
     display:none;text-align:center;padding:35px 15px;color:#999;
     font-size:13px;background:#151518;border:1px solid #292929;border-radius:14px;
@@ -554,6 +563,67 @@ footer{
 
 #audioWave.active { opacity: 1; }
 
+/* DOWNLOAD PROGRESS */
+
+.download-progress{
+    position:fixed;
+    left:50%;
+    bottom:165px;
+    transform:translate(-50%,12px);
+    width:min(340px,88vw);
+    padding:13px 15px;
+    background:#19191df2;
+    border:1px solid #542630;
+    border-radius:12px;
+    box-shadow:0 8px 30px #0009;
+    z-index:75;
+    opacity:0;
+    visibility:hidden;
+    pointer-events:none;
+    transition:opacity .25s,transform .25s,visibility .25s;
+}
+.download-progress.show{
+    opacity:1;
+    visibility:visible;
+    transform:translate(-50%,0);
+}
+.download-progress-info{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:10px;
+    margin-bottom:9px;
+    font-size:10px;
+    color:#ddd;
+}
+.download-progress-percent{
+    color:#ff8291;
+    direction:ltr;
+    font-variant-numeric:tabular-nums;
+}
+.download-progress-track{
+    height:5px;
+    width:100%;
+    background:#39393e;
+    border-radius:10px;
+    overflow:hidden;
+}
+.download-progress-fill{
+    width:0%;
+    height:100%;
+    background:linear-gradient(90deg,#a91e30,#ff5368);
+    border-radius:10px;
+    transition:width .2s ease;
+}
+.download-progress.indeterminate .download-progress-fill{
+    width:35%;
+    animation:downloadIndeterminate 1.1s ease-in-out infinite;
+}
+@keyframes downloadIndeterminate{
+    0%{transform:translateX(300%)}
+    100%{transform:translateX(-300%)}
+}
+
 /* MODALS */
 
 .modal{
@@ -596,27 +666,6 @@ footer{
     position:absolute;top:25px;right:25px;z-index:2;
     background:#222;border:1px solid #555;color:white;
     width:38px;height:38px;border-radius:50%;cursor:pointer;font-size:18px;
-}
-
-/* SPIDER */
-
-.spider{
-    position:fixed;left:18px;top:0;width:38px;height:75px;
-    z-index:18;pointer-events:none;opacity:.9;
-    transform-origin:top center;transition:transform .25s ease-out;
-}
-.spider::before{
-    content:"";position:absolute;top:0;left:50%;
-    width:1px;height:32px;background:#d52b3d;opacity:.75;
-}
-.spider svg{
-    position:absolute;top:27px;left:0;width:100%;
-    height:48px;overflow:visible;transform:rotate(180deg);
-}
-.spider.running{animation:spiderRun .45s ease-in-out infinite alternate}
-@keyframes spiderRun{
-    from{transform:rotate(-5deg)}
-    to{transform:rotate(5deg)}
 }
 
 /* SCROLL REVEAL */
@@ -687,11 +736,6 @@ body.mirror-mode .player-controls button.active{background:#541722}
 body.mirror-mode .progress{background:#30272b}
 body.mirror-mode .progress::-webkit-slider-thumb{background:#a43a49;box-shadow:0 0 7px #721b29}
 body.mirror-mode .progress::-moz-range-thumb{background:#a43a49;box-shadow:0 0 7px #721b29}
-body.mirror-mode .spider{opacity:.55}
-body.mirror-mode .spider::before{background:#722332}
-body.mirror-mode .spider svg g{stroke:#722332}
-body.mirror-mode .spider svg ellipse,
-body.mirror-mode .spider svg circle{stroke:#722332}
 
 /* MIRROR TRANSITION */
 
@@ -1020,6 +1064,18 @@ body.mirror-mode .mirror-grain{opacity:.075}
 
 <canvas id="audioWave"></canvas>
 
+<!-- DOWNLOAD PROGRESS -->
+
+<div class="download-progress" id="downloadProgress">
+    <div class="download-progress-info">
+        <span id="downloadProgressText">در حال آماده‌سازی دانلود...</span>
+        <span class="download-progress-percent" id="downloadProgressPercent">0%</span>
+    </div>
+    <div class="download-progress-track">
+        <div class="download-progress-fill" id="downloadProgressFill"></div>
+    </div>
+</div>
+
 <!-- LYRICS WINDOW -->
 
 <div class="modal" id="lyricsModal">
@@ -1062,25 +1118,6 @@ body.mirror-mode .mirror-grain{opacity:.075}
     </div>
 </div>
 
-<!-- SPIDER -->
-
-<div class="spider" id="spider">
-    <svg viewBox="0 0 50 55" aria-hidden="true">
-        <g stroke="#d52b3d" stroke-width="2.5" stroke-linecap="round" fill="none">
-            <path d="M20 22 9 13 3 17"/>
-            <path d="M18 27 7 27 2 34"/>
-            <path d="M19 32 10 41 5 49"/>
-            <path d="M30 22 41 13 47 17"/>
-            <path d="M32 27 43 27 48 34"/>
-            <path d="M31 32 40 41 45 49"/>
-        </g>
-        <ellipse cx="25" cy="29" rx="10" ry="12" fill="#151518" stroke="#d52b3d" stroke-width="2"/>
-        <circle cx="25" cy="15" r="8" fill="#151518" stroke="#d52b3d" stroke-width="2"/>
-        <circle cx="22" cy="14" r="2" fill="#d52b3d"/>
-        <circle cx="28" cy="14" r="2" fill="#d52b3d"/>
-    </svg>
-</div>
-
 <div class="toast" id="toast"></div>
 <audio id="audio"></audio>
 
@@ -1095,45 +1132,14 @@ const songs = [
         new:true,
         cover:"IMG_20261127_233621_907.jpg",
         audio:"503.mp3",
-        lyrics:`میگی دیگه زدم قیدتو
-ببین جون چشات رابطمون حیف خب
-میگی کم شده بم حس تو
-چپ سینم میمونه تا ابد اسم تو
-هنو دارم تو کمدم گل خشکتو
+        lyrics:`یه شب دیگه، یه شهر خاموش
+یه فکر که هنوز از سرم نرفته
 
-برو نده بهم توضیح
-برو نمیخوام بکنی منو توجیه
-هنو دوست دارم ولی برام مردی 
-هنوز دلم برات تنگ میشه ها کلی
+[کورس]
 
-اونا حرفای تو نبود زدی حرفا رفیقاتو 
-بگو فروختی لعنتی اخه منو به کیا تو
-بگو داری بهت هرچی دادم کادو
-هیچکی پر نمیکنه لعنتی جاتو
+پشت این سکوت، هزار تا حرف مونده
 
-مگه میشه بری یادم
-میگفتی عاشقتم نگو برات فقط سریالم
-مگه میتونه بشکونه دل لعنتیمو چند دفعه یه آدم
-مگه چیکار کردم زدی بهم اون حرفارو نامرد
-
-میگی جدا شدیم بهتره خب حالت
-میگی فراموشت کردم خیلی ساده
-میگی بالاخره شدی تو ام عاشق
-چطور میبره راحت بغلش خوابت
-چطور رفته منو دیوونرو یادت 
-
-از وقتی رفتی تو من همچیمو باختمو
-چون دوست نداشتی بمونی خب یادمو
-از وقتی رفتی دیگه کسی نموند بپرسه این حالمو
-من بعدتو نشدم دیگه آدمو
-از وقتی رفتی شبا همش میای خوابمو
-تو جدا کردی از خودت این راهمو
-
-هنوزم بدی باهامو
-هنوزم ترجیح میدی بهم حتی غریبه هارو
-منه ساده میخواستم بمونم همیشه باتو 
-کل عکسامونو بزن اصلا از ریشه پاک کن
-منو تو دل لعنتیت اصلا همیشه چال کن`
+این فقط متن نمونه است...`
     },
     {
         id:"Engari",
@@ -1142,55 +1148,13 @@ const songs = [
         new:false,
         cover:"ENGARI CO.jpg",
         audio:"Engari.mp3",
-        lyrics:`غصه نخور انقد رفتنی ان همه
-غصه نخور منو نداری بغلت
-سر رفتارات دیدم اخه چه شبایی صدمه
-غصه نخور اگه دل منم پاچیده خب سرت
+        lyrics:`بازم خیابون و من و فکرای تکراری
 
-غصه نخور اگه رفتم
-غصه نخور اگه نبوسیدیم همو دیگه قلبم 
-اگه نمونده راهی واسه برگشت
-غصه نخور اگه پشیمونی کردی منو ترکم
-غصه نخور اگه نمیشی هیچ چیزی مثل قبلا
+یه چیزی بین ما جا موند
 
-انگاری بعدتو شدم یکی دیگه
-انگاری هرچی دیدمم زدم زیرش
-انگار بعد من کردم کرده اونم ک*رت 
-انگاری پر شده دلم ازت کینه
+[کورس]
 
-انگاری هیچی مثل قبل نیست 
-انگاری دلت برام تنگ نیست
-اگه الان باهم سردیم
-چون بجا ببخشید باهام کلی لج کردی
-انگاری مهم نیست عددی که دیدیم همو تو تقویم 
-انگاری نمیشه باهم دیگه بخندیم
-
-بعدتو رفیق صمیمیمم شده تاریکی
-دوست دارم کسی حالی نی
-بهت فکر میکنم حتی وقتی بغل یکی دیگه تو خوابیدی
-گیر افتادم پیشت راهی نی
-هرکی دیدتم میگه چقده پاچیدی
-دیگه حالی نی 
-
-باید جمع کنی بری دیگه دیره 
-پیشت بودم هرطوری بگی دیگه دیره 
-بخوای حل کنی همچیو دیره
-انقد تونی زدن بخوای الان نجاتمم بدی دیگه دیره 
-دارم ازت کینه 
-با کی میزنی تو زیرش
-پره دوده الان سینه
-دیگه دیره
-واسه پشیمونی الان دیگه دیره
-
-دیوونه شدم انگار دستامو ول کردی
-میمونه پیشم رازایی که باهم دوتایی چال کردیم
-تو که میگفتی نمیتونه بیاد بین ما هرکی
-پع چرا من اینجا مست پاره تو با یکی دیگه رفتی س*س کردی
-
-بهت دادم فرصت زیاد شدی پرو تر هی
-من اخم میکردم تو جمع ولی بغلتو خل بودم بچ
-نمیتونم مثل تو باشم بزنم راحت دل لعنتیتو بشکونمش
-کاش میشد دوباره بتونم دوتا چشای نازتو بیام ببوسمش`
+این متن نمونه است.`
     },
     {
         id:"Fake",
@@ -1199,320 +1163,58 @@ const songs = [
         new:false,
         cover:"FAKE CO.jpg",
         audio:"Fake.mp3",
-        lyrics:`کردی اشتباه زیاد
-من دوست داشتم ولی تمومی نداشت انگار ج*نده بازیت
-هی شد این عشق ما سیاهو
-مثل ما میاد نه
-حس ما نی لاو 
-یه زمان میخواستم تو کنارم باشی 
-ولی زندگی مثل این قصه ها نیا
-کردی تو اشتباه زیاد بچ
+        lyrics:`وقتی شهر می‌خوابه
+صداها بیدارن
 
-هنو بم حسات کپه
-خرابشه کل این تهران سرت
-هنو بم حسات کپه 
-من میرم یجا دیگه پیدام نشه
-رسیدم امسال تهش
-من لعنتی شدم از چشمات زده
-اخه دوست داشتم بود فیک بام چتت تو
-کی بجام تست کرد لبتو
-
-گفتم بپرم میشی تو بال پروازم
-من همیشه همراهتم 
-من همیشه همراهتم
-حتی بری از یادمو
-بشی بد بامم
-تا بری تنهاشم
-من دوست دارم هرچی بگی دربارم
-من همیشه همراهتم 
-من همیشه همراهتم
-
-حالم داغون ترینه 
-دید دوسش دارم رفت با اون پریدش
-اون دلت واقعا پلیده
-بت این همه عشق دادم بازم ندیدش
-برمیگردی ولی این دل لعنتیم راحت کپیده
-بهت گفتم اون دختر خوبو از یادم نگیرش
-
-یبار برگرد به اولین خاطرمون 
-چیشد بگا رفتش رابطمون 
-هستم لعنتی من یادت هنو
-رفتی اون سر دریا زیاده فاصلمون
-
-گذاشتی رو سینم کلت
-تو روتینت بود کنی کوچیکم یه دور
-تا رفتی رو فیس من زودی خنده مردو
-بودی بچه تخس
-ولی در میاد یه روزی اشکتو
-
-من ترسیدم
-هرچی شد انداختی تقصیرم
-که اینطور به همه خب بدبینم
-
-دارم میشم هرروز تنها تر
-به جون چشات ک*ری رد دادم
-نیستی به کی بگم حرفامم
-تو دلم درد دارم`
+این یک آهنگ آزمایشی است.`
     },
     {
         id:"Yadegariat",
         name:"Yadegariat",
         year:"2026",
         new:false,
-        cover:"Picsart_26-11-24_20-05-02-273.jpg",
+        cover:"FAKE CO.jpg",
         audio:"Arisha - Yadegariat.mp3",
-        lyrics:`معلومه خنده های فیکت
-لیاقت نداشتی من دادم هرروز عشق بت
-باز یاده توعه هنو دلم نصفش
-شنیدم انقد گریه کردی  دیگه ب*گا رفته چشمت
+        lyrics:`وقتی شهر می‌خوابه
+صداها بیدارن
 
-برو نمیخوام بشنوم دیگه صداتو من 
-نمیخوام چشاتو من
-ناز نگاتو نه
-کاش بودیم بجای هم
-میشم ستاره تش
-یه روز پر میزنم میرم از این حصار ترس
-
-برو از حرفات بیزارم
-میگی عاشقتم ولی تنهات میزارم
-بهم زنگ زدی دیدی اشکات میبارن
-حس توی دستات نی یادم
-یجوری میخورم تا خود فرداش میپاچم
-
-اگه تو خیابون دیدیم همو
-اگه جایی جلوت پیچیدمو
-اگه دیدی یهو پیوی منو
-باهام حرف نزن که حالم میشه ک*ری ترو
-
-مرا ببوس بره اخرین بار
-بازم یه روز دیدمت شاید اینجا
-نری از یادم اینبار
-توی دنیای بعدیمون بازم باهمیم ما
-
-همش دنبال بهونه بودیا
-گفتم بهت میاد تیشرتامو کل هودیام
-هنو تو کمدم مونده کل یادگاریات
-هنو عکسمونم تو اتاقم مونده رو دیوار
-
-اگه تو خیابون دیدیم همو
-اگه جایی جلوت پیچیدمو
-اگه دیدی بهو پیوی منو
-باهام حرف نزن که حالم میشه ک*ری ترو`
+این یک آهنگ آزمایشی است.`
     },
     {
         id:"Dark heart",
         name:"Dark heart",
         year:"2026",
         new:false,
-        cover:"Picsart_26-11-24_20-05-02-273.jpg",
+        cover:"FAKE CO.jpg",
         audio:"Arisha - Dark Heart.mp3",
-        lyrics:`برو همه کارات فله 
-برو برو پیش همون آدمای دورت
-برو برو هرچی که شد دیگه پای خودت
-من که دوست داشتم رفیقات میکردن همش پرت
-برو همون چاقالا بگ*ان تو مخت
+        lyrics:`وقتی شهر می‌خوابه
+صداها بیدارن
 
-گفتم یه روز میری قول میدم بهت
-اینو من قول میدت بهت
-یه روزی صبح میرم دلت
-برام تنگ میشه و از این اشکا پر میشن چشت
-اینو من قول میدم بهت
-یه روزی همه میان گل میدن بهم
-
-دیگه تخته کردم در دلمو
-دیگه نمیبینی گولتو بخورم سریع بچه بشمو
-چون کلی در اوردی اشک چشمو
-دیگه محاله جایی با توعه هرزه برمو
-
-زدی به پیکش 
-من انقد دوست داشتم حتی 
-اومدش رفیقت چشمش در
-حست کپه 
-بچ اسمت پخش
-من میخواستم پیشم وقتی فیمس شم
-
-اگه در اومد اشکت زرتی زنگ نزن بچ
-ندارم حسی بت اصلا بچ
-دلم نی پیگیرت
-شدی فیسی خب عوض بچ
-
-هرجا موندی تنها باز نیوفت یادم
-چون از سردیت دلم من یخ زد 
-شبا تو برفا برد منم خوابم
-چشم به عکسامون دل لعنتیم گرف بازم
-میشم بستری یه شب اونقد بکنم تا مست 
-
-دلم داره میشه دارک کلی خونه
-دلم داره میشه دارک ولی خوبه
-چشام داره میره خواب
-خیابون شده برام خونه
-دلم داره میشه دارک نمیشه خوشحال باشم آخه مگه زوره
-
-هرکی بد میگفتن ازت پشتت بودم 
-تو گولم زدی چون که چشات برام کیری خوشگل بودن
-تو دستم پیک توی قلبم سوزن
-یا هر شب تو اشک یا مستم تو لک
-هی میشه بدتر مودم
-
-میوفته میسکال ازت 
-من قلبم میشکنه بیست بار فقط
-تو بدجنس بودیو دلم میخواد بدم دیس لاو همش
-اون برام هیچکار نکرد و خر نمیشم سرش اینبار منم
-
-هی میرفت نگات هرز
-نیومد صدام در 
-تو نیستی میکنم با چشات مست
-بعد سه کام حبس 
-من دیدم با این چشام یبار مرگ
-
-دیگه نمیتونم بهت بدم فرصت
-تو که هیچ از کل آدما من خوردم
-من که جونمم میدادم چرا بد میگی هی پشتم
-هرچقد عاشقت بودم تو دلم کشتم
-هرکی اومد پیشم صبح رفتش
-
-دلم داره میشه دارک کلی خونه
-دلم داره میشه دارک ولی خوبه
-چشام داره میره خواب
-خیابون شده برام خونه
-دلم داره میشه دارک نمیشه خوشحال باشم آخه مگه زوره`
+این یک آهنگ آزمایشی است.`
     },
     {
         id:"Negaran Nabash",
         name:"Negaran Nabash",
         year:"2026",
         new:false,
-        cover:"Picsart_26-11-24_20-05-02-273.jpg",
+        cover:"FAKE CO.jpg",
         audio:"Arisha - Negaran Nabash.mp3",
-        lyrics:`نگران نباش من یادت هستم
-نگران نباش از پیشت رفتم
-زنگ بزن بهم دلت گرفت هروقت
-نگران نباش هرچی شد قلبم 
-حالمون بدتر و بدتر
+        lyrics:`وقتی شهر می‌خوابه
+صداها بیدارن
 
-منو یادت نره ها
-کسی گفت بوس بهت بجا من خوابت نره ها
-دلم قول داده بهم بعدت عاشق نشه ها
-منو یادت نره ها
-تنگ میشه دلم بره ما
-منو یادت نره ها
-
-حرفامو بگم به کی من
-نیستی پیک میزنم بی جنبه میشم
-هی بازم میریزم 
-دست خودم نی من اخر میمیرم
-
-این دلم طاقت نداره 
-یادت میمونم حتی بگذره اسممو یادت نباشه 
-نشنوم حالت خرابه 
-که بد میشه حالم این دلم نشد بهت عاشق نباشه
-
-بی تو تنها شدم 
-چقدر بزنم اخه حرف با خودم
-همش ببینی لای دردام گمم
-ریختم تو خودم از اشکام پرم
-چقدر شده برام فردام مزخرف
-
-چشمامو شبنم زدش 
-چقدر شکست اخه قلبم سرت
-کلی دلم پر بود ولی حرف نمیزدم اوضاع بدتر نشه 
-برو بهم سردرد نده
-من عادت دارم انقد رفتن همه
-
-اخه قربون لبخندات
-دادی تو خب توی دستم دراگ
-آدما هرروز یه رنگن بات 
-میشه بد هرروز هی سردادت
-
-بی تو با دنیا غریبم
-بی تو من رویا ندیدم
-میداد اون چشمات فریبممم
-بی تو من تنها ترینم
-
-بودم لاولی فن تو 
-اخه خورد شدم دوباره تو ساختی منو خب
-میگن اشک نریز کلی اخه تایم میبره خب
-دیگه چیزی نمونده برا من باختم همرو
-
-حتی یادت میمونم تو آسمون و زمین
-هنوز دوست دارم اخه عاشقونه ترین شکل
-هنوز آرزوی منی
-کاش بشه ببینمت دوباره تو زندگی بعدیم باز
-بودم بچگونه ترین بات
-
-بی تو با دنیا غریبم
-بی تو من رویا ندیدم
-میداد اون چشمات فریبممم
-بی تو من تنها ترینم
-
-چرا انقد بدجنسی بام
-تو دوستم داشتی این نامردا کردن با قلبت چیکار
-من دیگه از حرفات بیزارم
-مهم نی کل شب اشکام میبارن
-انقدم زدم که فرداش نی یادم 
-
-چرا کابوسام تموم نمیشه
-ول کنم نیست از پلوم نمیره
-من خوشحال میکردمش
-کاری کرد اشک این چشام بریزه 
-انقد برات میخونم این صدام بگیره
-
-من مست چشاتم
-دلمو آتیش میرد آخه بغض صداتم
-هنوزم محو نگاتم
-کاش میشد بغلت یه لحظه بخوابم 
-
-دادی بم لاو بعد 
-زدی بم باز
-باتو میره تایمم سریع هی ف*اک
-غریبه ایم ما
-یهو میرم غیب میشم همین امسال
-زدیم هی دراگ باهم زدیم هی لاین
-من دوست داشتم بی لیاقت ترین ای لاو 
-
-بی تو با دنیا غریبم
-بی تو من رویا ندیدم
-میداد اون چشمات فریبممم
-بی تو من تنها ترینم`
+این یک آهنگ آزمایشی است.`
     },
     {
         id:"Hanoo",
         name:"Hanoo",
         year:"2026",
         new:false,
-        cover:"Picsart_26-11-24_20-05-02-273.jpg",
+        cover:"FAKE CO.jpg",
         audio:"Arisha - Hanoo.mp3",
-        lyrics:`تا گفتی تمومه همچی لرزید دلمو
-اشکام ریخت سر همون که نمیزاشت غمگین بشم
-حرفات به دلم بد نیش میزدو 
-برعکس چشات منو تسخیر میکرد
-دردش کمتر بود اگه چپ سینمو باشمشیر میزدو
-نمیگفت خوشحاله همچین بی من
+        lyrics:`وقتی شهر می‌خوابه
+صداها بیدارن
 
-هنوز میخوامت ک*رم تو ریسکاش
-هنوز میخوامت با اینکه جوابی ندیدم تکست دادم بهت 20 بار
-هنوز میخوامت با اینکه تو دل تو اصلا نیست لاو
-بدون سر توعه یه روز با گلاک پاچیده گیجگام
-هنوز میخوامت تورو بی وجدان 
-
-منو میدیدی میزدش چشات برق
-میشدم ساعتا تو اون نگات غرق هی
-دختر سرتو همچیم به باد رفت 
-کلی صدات زدم اومد صدام بند
-انقد خاطره داریم که دارم از کل این تهران ترس
-
-بی تو به کابوسام همش غلبه سخته
-نباشم با کیا میخوای بپیچی خب آخر هفته
-شدم با همه سرد 
-این روانی جونش به خنده هات وصله
-باورش تلخ که فکر میکنم همش چجوری رفتش
-شدم باهمه بد 
-چون این دیوونه سرت میکردش با همه جنگ
-
-هنو هرجا که میرَم ، یه گوشه تنها میشینم
-هنو هرجایى بى من ، تاثیرِشو میبینم
-هنو ، هر کى که میشناسَتِتو ، تحویل میگیرم
-هنو ، اگه بِهِم بِگَن واقعاً رفتى ، میمیرم`
+این یک آهنگ آزمایشی است.`
     }
 ];
 
@@ -1526,7 +1228,6 @@ const progress=document.getElementById("progress");
 const modal=document.getElementById("lyricsModal");
 const coverModal=document.getElementById("coverModal");
 const largeCover=document.getElementById("largeCover");
-const spider=document.getElementById("spider");
 const searchInput=document.getElementById("songSearch");
 const clearSearch=document.getElementById("clearSearch");
 const noResults=document.getElementById("noResults");
@@ -1534,9 +1235,15 @@ const trackPage=document.getElementById("trackPage");
 const musicSection=document.getElementById("musicSection");
 const toast=document.getElementById("toast");
 
+const downloadProgress=document.getElementById("downloadProgress");
+const downloadProgressText=document.getElementById("downloadProgressText");
+const downloadProgressPercent=document.getElementById("downloadProgressPercent");
+const downloadProgressFill=document.getElementById("downloadProgressFill");
+
 let currentSong=null;
 let activeTrackPage=null;
 let toastTimer=null;
+let downloadHideTimer=null;
 let repeatMode=0;
 
 const repeatButton=document.getElementById("repeatButton");
@@ -1551,6 +1258,51 @@ function showToast(message){
     toast.classList.add("show");
     clearTimeout(toastTimer);
     toastTimer=setTimeout(()=>toast.classList.remove("show"),2200);
+}
+
+
+// DOWNLOAD PROGRESS HELPERS
+
+function showDownloadProgress(message="در حال آماده‌سازی دانلود..."){
+    clearTimeout(downloadHideTimer);
+
+    downloadProgress.classList.add("show");
+    downloadProgress.classList.remove("indeterminate");
+
+    downloadProgressText.textContent=message;
+    downloadProgressPercent.textContent="0%";
+    downloadProgressFill.style.width="0%";
+}
+
+function updateDownloadProgress(percent,message){
+    downloadProgress.classList.remove("indeterminate");
+
+    const safePercent=Math.max(0,Math.min(100,percent));
+
+    downloadProgressFill.style.width=safePercent+"%";
+    downloadProgressPercent.textContent=Math.round(safePercent)+"%";
+
+    if(message)downloadProgressText.textContent=message;
+}
+
+function setDownloadIndeterminate(message){
+    downloadProgress.classList.add("indeterminate");
+    downloadProgressPercent.textContent="...";
+    downloadProgressText.textContent=message;
+}
+
+function finishDownloadProgress(success=true){
+    downloadProgress.classList.remove("indeterminate");
+
+    if(success){
+        updateDownloadProgress(100,"دانلود آماده شد.");
+    }else{
+        downloadProgressText.textContent="دانلود ناموفق بود.";
+    }
+
+    downloadHideTimer=setTimeout(()=>{
+        downloadProgress.classList.remove("show");
+    },success?1800:3000);
 }
 
 
@@ -1830,7 +1582,6 @@ function showSongs(list=songs){
                 <button class="lyrics-button">Lyrics</button>
                 <button class="download-button">Download</button>
                 <button class="share">↗</button>
-                <button class="copy">Copy</button>
             </div>
         `;
 
@@ -1840,7 +1591,6 @@ function showSongs(list=songs){
         card.querySelector(".lyrics-button").addEventListener("click",()=>showLyrics(song.id));
         card.querySelector(".download-button").addEventListener("click",event=>downloadSong(song.id,event.currentTarget));
         card.querySelector(".share").addEventListener("click",()=>shareSong(song.id));
-        card.querySelector(".copy").addEventListener("click",()=>copySongLink(song.id));
 
         musicList.appendChild(card);
     });
@@ -2511,6 +2261,57 @@ function removeOldID3(bytes){
 }
 
 
+// FETCH AUDIO WITH DOWNLOAD PROGRESS
+
+async function fetchAudioWithProgress(url){
+    const response=await fetch(url);
+
+    if(!response.ok){
+        throw new Error("فایل آهنگ پیدا نشد.");
+    }
+
+    const contentLength=Number(response.headers.get("content-length"));
+
+    if(!response.body){
+        setDownloadIndeterminate("در حال دریافت فایل آهنگ...");
+        const buffer=await response.arrayBuffer();
+        return new Uint8Array(buffer);
+    }
+
+    const reader=response.body.getReader();
+    const chunks=[];
+    let receivedLength=0;
+
+    if(!contentLength||!Number.isFinite(contentLength)){
+        setDownloadIndeterminate("در حال دریافت فایل آهنگ...");
+    }
+
+    while(true){
+        const {done,value}=await reader.read();
+
+        if(done)break;
+
+        chunks.push(value);
+        receivedLength+=value.length;
+
+        if(contentLength>0&&Number.isFinite(contentLength)){
+            const percent=(receivedLength/contentLength)*85;
+            updateDownloadProgress(percent,"در حال دریافت فایل آهنگ...");
+        }
+    }
+
+    const result=new Uint8Array(receivedLength);
+    let offset=0;
+
+    for(const chunk of chunks){
+        result.set(chunk,offset);
+        offset+=chunk.length;
+    }
+
+    return result;
+}
+
+
 // DOWNLOAD MP3 WITH ARTIST INFO AND COVER
 
 async function downloadSong(id,button){
@@ -2522,22 +2323,26 @@ async function downloadSong(id,button){
         button.textContent="Wait...";
     }
 
-    try{
-        const [audioResponse,coverResponse]=await Promise.all([
-            fetch(song.audio),
-            fetch(song.cover)
-        ]);
+    showDownloadProgress();
 
-        if(!audioResponse.ok||!coverResponse.ok){
-            throw new Error("فایل آهنگ یا کاور پیدا نشد.");
+    try{
+        const originalAudio=await fetchAudioWithProgress(song.audio);
+
+        updateDownloadProgress(88,"در حال دریافت کاور آهنگ...");
+
+        const coverResponse=await fetch(song.cover);
+
+        if(!coverResponse.ok){
+            throw new Error("کاور آهنگ پیدا نشد.");
         }
 
-        const audioBuffer=await audioResponse.arrayBuffer();
         const coverBlob=await coverResponse.blob();
         const mimeType=coverBlob.type||"image/jpeg";
 
+        updateDownloadProgress(93,"در حال آماده‌سازی اطلاعات آهنگ...");
+
         const coverBuffer=new Uint8Array(await coverBlob.arrayBuffer());
-        const originalAudio=removeOldID3(new Uint8Array(audioBuffer));
+        const cleanAudio=removeOldID3(originalAudio);
 
         const frames=[
             makeTextFrame("TIT2",song.name),
@@ -2559,8 +2364,10 @@ async function downloadSong(id,button){
         const finalAudio=joinBytes([
             tagHeader,
             frameData,
-            originalAudio
+            cleanAudio
         ]);
+
+        updateDownloadProgress(97,"در حال ساخت فایل MP3...");
 
         const fileBlob=new Blob([finalAudio],{type:"audio/mpeg"});
         const downloadURL=URL.createObjectURL(fileBlob);
@@ -2575,8 +2382,12 @@ async function downloadSong(id,button){
 
         setTimeout(()=>URL.revokeObjectURL(downloadURL),30000);
 
+        finishDownloadProgress(true);
+
     }catch(error){
         console.error(error);
+
+        finishDownloadProgress(false);
 
         alert(
             "دانلود انجام نشد.\n\n"+
@@ -2667,24 +2478,6 @@ document.addEventListener("keydown",function(event){
             audio.currentTime=Math.max(0,audio.currentTime-5);
         }
     }
-});
-
-
-// SPIDER MOVEMENT
-
-let spiderTimer;
-
-window.addEventListener("scroll",function(){
-    spider.classList.add("running");
-
-    const offset=Math.min(window.scrollY*.08,55);
-    spider.style.transform=`translateY(${offset}px)`;
-
-    clearTimeout(spiderTimer);
-
-    spiderTimer=setTimeout(()=>{
-        spider.classList.remove("running");
-    },500);
 });
 
 
@@ -2820,10 +2613,7 @@ if(requestedSong){
 }
 
 </script>
+
+<script src="script.js"></script>
 </body>
 </html>
-
-
-
-
-
