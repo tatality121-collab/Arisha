@@ -61,7 +61,7 @@ header.container,main.container{position:relative;z-index:2}
 #ambientCanvas{
     position:fixed;inset:0;width:100%;height:100%;
     z-index:1;pointer-events:none;opacity:0;
-    transition:opacity .8s ease;
+    transition:opacity 1.8s ease;
 }
 #ambientCanvas.active{opacity:1}
 
@@ -202,19 +202,19 @@ header{
 .clear-search.show{display:block}
 .search-hint{color:#777;font-size:10px;margin:-8px 3px 14px}
 
-/* عرض کادرهای آهنگ در هر دو اندازه صفحه */
+/* SONG CARDS */
 
 .music-list{
     display:grid;
-    gap:12px;
-    width:94%;
+    gap:30px;
+    width:80%;
     margin:0 auto;
 }
 
 .song{
     display:flex;align-items:center;gap:13px;
     background:var(--card);border:1px solid #292929;
-    border-radius:14px;padding:11px;
+    border-radius:14px;padding:16px 11px;min-height:120px;
     transition:border-color .3s,transform .3s,opacity .6s,box-shadow .3s;
     opacity:0;transform:translateY(20px);
 }
@@ -224,7 +224,7 @@ header{
     box-shadow:0 8px 25px #0005;
 }
 .cover{
-    width:68px;height:68px;object-fit:cover;
+    width:95px;height:95px;object-fit:cover;
     border-radius:9px;cursor:zoom-in;
     transition:transform .4s,filter .4s,box-shadow .4s;
 }
@@ -233,9 +233,9 @@ header{
     filter:brightness(1.17);box-shadow:0 0 20px #d52b3d55;
 }
 .song-info{flex:1;min-width:0}
-.song-info h3{font-size:14px;cursor:pointer;width:fit-content;transition:color .2s}
+.song-info h3{font-size:26px;cursor:pointer;width:fit-content;transition:color .2s}
 .song-info h3:hover{color:#ff8291}
-.song-info p{color:var(--muted);font-size:10px;margin-top:4px}
+.song-info p{color:var(--muted);font-size:15px;margin-top:5px}
 .new{
     color:#ff9da8;background:#68202b;font-size:9px;
     padding:2px 7px;border-radius:10px;margin-right:5px;
@@ -243,14 +243,14 @@ header{
 .actions{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
 .actions button{
     border:1px solid #363636;background:#202024;color:white;
-    padding:8px 10px;border-radius:9px;font-size:11px;
+    padding:5px 13px;border-radius:10px;font-size:16px;
     cursor:pointer;transition:.2s;font-family:inherit;
 }
 .actions button:hover,.actions button.active{
     background:var(--red);border-color:var(--red);
     transform:translateY(-2px);box-shadow:0 4px 12px #d52b3d33;
 }
-.actions .play{font-size:14px}
+.actions .play{font-size:21px}
 .actions button:active{transform:scale(.94)}
 .actions button:disabled{opacity:.65;cursor:wait;transform:none}
 .no-results{
@@ -469,6 +469,22 @@ footer{
     border-top:1px solid #333;padding:12px 0;z-index:20;
     box-shadow:0 -8px 30px #0005;transition:height .3s ease;
 }
+.player::before{
+    content:"";
+    position:absolute;
+    inset:-25px 0 0;
+    pointer-events:none;
+    opacity:0;
+    background:
+        radial-gradient(ellipse at 20% 100%, #ffffff12, transparent 55%),
+        radial-gradient(ellipse at 75% 100%, #ffffff0d, transparent 60%);
+    transition:opacity 1s ease;
+}
+
+.player.playing::before{
+    opacity:1;
+}
+
 .player-inner{
     width:90%;max-width:1000px;margin:auto;
     display:flex;align-items:center;gap:12px;
@@ -495,6 +511,16 @@ footer{
 .player-controls button.active{background:var(--red);border-color:var(--red)}
 .player-extra{display:flex;align-items:center;gap:8px}
 .volume-control{width:75px;accent-color:var(--red);cursor:pointer}
+
+/* SMALLER REPEAT BUTTON */
+
+#repeatButton{
+    width:28px;
+    height:28px;
+    font-size:11px;
+    flex:0 0 28px;
+}
+
 .progress-wrap{width:90%;max-width:1000px;margin:auto;direction:ltr}
 .progress{
     width:100%;margin-top:8px;height:4px;appearance:none;
@@ -548,20 +574,22 @@ footer{
 
 /* AUDIO WAVE */
 
-#audioWave {
-    position: fixed;
-    bottom: 100px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 240px;
-    height: 36px;
-    z-index: 21;
-    pointer-events: none;
-    opacity: 0;
-    transition: opacity .5s ease;
+/* موج صوتی از صفحه مخفی شده؛ تابع اصلی آن در JavaScript حفظ شده است. */
+#audioWave{
+    display:none;
+    position:fixed;
+    bottom:100px;
+    left:50%;
+    transform:translateX(-50%);
+    width:240px;
+    height:36px;
+    z-index:21;
+    pointer-events:none;
+    opacity:0;
+    transition:opacity .5s ease;
 }
 
-#audioWave.active { opacity: 1; }
+#audioWave.active{opacity:1}
 
 /* DOWNLOAD PROGRESS */
 
@@ -805,11 +833,19 @@ body.mirror-mode .mirror-grain{opacity:.075}
     .profile p{font-size:10px}
     .socials{gap:5px}
     .socials a{font-size:9px;padding:5px 9px}
+
+    .music-list{
+        width:90%;
+        gap:16px;
+    }
+
+    .song{gap:9px;padding:14px 9px}
     .cover{width:55px;height:55px}
-    .song{gap:9px;padding:9px}
-    .song-info h3{font-size:12px}
+    .song-info h3{font-size:13px}
+    .song-info p{font-size:10px}
     .actions{gap:4px}
-    .actions button{padding:7px;font-size:9px}
+    .actions button{padding:7px;font-size:10px}
+
     .track-page{padding:15px}
     .track-main{gap:14px}
     .track-main img{width:112px;height:112px}
@@ -828,15 +864,18 @@ body.mirror-mode .mirror-grain{opacity:.075}
     .memory-stack{transform:scale(.9)}
     .memories-title{font-size:15px}
 }
+
 @media(max-width:420px){
-    .actions button{padding:6px;font-size:8px}
+    .actions button{padding:6px;font-size:9px}
     .actions{gap:3px}
     .cover{width:48px;height:48px}
     .track-main img{width:95px;height:95px}
     .player-info h4{font-size:10px}
     .player-inner{gap:7px}
 }
+
 @media(max-width:350px){.actions .share{display:none}}
+
 @media(prefers-reduced-motion:reduce){
     *,*::before,*::after{
         scroll-behavior:auto!important;
@@ -844,6 +883,7 @@ body.mirror-mode .mirror-grain{opacity:.075}
         transition-duration:.01ms!important;
     }
 }
+
 </style>
 </head>
 
@@ -1132,14 +1172,45 @@ const songs = [
         new:true,
         cover:"IMG_20261127_233621_907.jpg",
         audio:"503.mp3",
-        lyrics:`یه شب دیگه، یه شهر خاموش
-یه فکر که هنوز از سرم نرفته
+        lyrics:`میگی دیگه زدم قیدتو
+ببین جون چشات رابطمون حیف خب
+میگی کم شده بم حس تو
+چپ سینم میمونه تا ابد اسم تو
+هنو دارم تو کمدم گل خشکتو
 
-[کورس]
+برو نده بهم توضیح
+برو نمیخوام بکنی منو توجیه
+هنو دوست دارم ولی برام مردی 
+هنوز دلم برات تنگ میشه ها کلی
 
-پشت این سکوت، هزار تا حرف مونده
+اونا حرفای تو نبود زدی حرفا رفیقاتو 
+بگو فروختی لعنتی اخه منو به کیا تو
+بگو داری بهت هرچی دادم کادو
+هیچکی پر نمیکنه لعنتی جاتو
 
-این فقط متن نمونه است...`
+مگه میشه بری یادم
+میگفتی عاشقتم نگو برات فقط سریالم
+مگه میتونه بشکونه دل لعنتیمو چند دفعه یه آدم
+مگه چیکار کردم زدی بهم اون حرفارو نامرد
+
+میگی جدا شدیم بهتره خب حالت
+میگی فراموشت کردم خیلی ساده
+میگی بالاخره شدی تو ام عاشق
+چطور میبره راحت بغلش خوابت
+چطور رفته منو دیوونرو یادت 
+
+از وقتی رفتی تو من همچیمو باختمو
+چون دوست نداشتی بمونی خب یادمو
+از وقتی رفتی دیگه کسی نموند بپرسه این حالمو
+من بعدتو نشدم دیگه آدمو
+از وقتی رفتی شبا همش میای خوابمو
+تو جدا کردی از خودت این راهمو
+
+هنوزم بدی باهامو
+هنوزم ترجیح میدی بهم حتی غریبه هارو
+منه ساده میخواستم بمونم همیشه باتو 
+کل عکسامونو بزن اصلا از ریشه پاک کن
+منو تو دل لعنتیت اصلا همیشه چال کن`
     },
     {
         id:"Engari",
@@ -1148,13 +1219,55 @@ const songs = [
         new:false,
         cover:"ENGARI CO.jpg",
         audio:"Engari.mp3",
-        lyrics:`بازم خیابون و من و فکرای تکراری
+        lyrics:`غصه نخور انقد رفتنی ان همه
+غصه نخور منو نداری بغلت
+سر رفتارات دیدم اخه چه شبایی صدمه
+غصه نخور اگه دل منم پاچیده خب سرت
 
-یه چیزی بین ما جا موند
+غصه نخور اگه رفتم
+غصه نخور اگه نبوسیدیم همو دیگه قلبم 
+اگه نمونده راهی واسه برگشت
+غصه نخور اگه پشیمونی کردی منو ترکم
+غصه نخور اگه نمیشی هیچ چیزی مثل قبلا
 
-[کورس]
+انگاری بعدتو شدم یکی دیگه
+انگاری هرچی دیدمم زدم زیرش
+انگار بعد من کردم کرده اونم ک*رت 
+انگاری پر شده دلم ازت کینه
 
-این متن نمونه است.`
+انگاری هیچی مثل قبل نیست 
+انگاری دلت برام تنگ نیست
+اگه الان باهم سردیم
+چون بجا ببخشید باهام کلی لج کردی
+انگاری مهم نیست عددی که دیدیم همو تو تقویم 
+انگاری نمیشه باهم دیگه بخندیم
+
+بعدتو رفیق صمیمیمم شده تاریکی
+دوست دارم کسی حالی نی
+بهت فکر میکنم حتی وقتی بغل یکی دیگه تو خوابیدی
+گیر افتادم پیشت راهی نی
+هرکی دیدتم میگه چقده پاچیدی
+دیگه حالی نی 
+
+باید جمع کنی بری دیگه دیره 
+پیشت بودم هرطوری بگی دیگه دیره 
+بخوای حل کنی همچیو دیره
+انقد تونی زدن بخوای الان نجاتمم بدی دیگه دیره 
+دارم ازت کینه 
+با کی میزنی تو زیرش
+پره دوده الان سینه
+دیگه دیره
+واسه پشیمونی الان دیگه دیره
+
+دیوونه شدم انگار دستامو ول کردی
+میمونه پیشم رازایی که باهم دوتایی چال کردیم
+تو که میگفتی نمیتونه بیاد بین ما هرکی
+پع چرا من اینجا مست پاره تو با یکی دیگه رفتی س*س کردی
+
+بهت دادم فرصت زیاد شدی پرو تر هی
+من اخم میکردم تو جمع ولی بغلتو خل بودم بچ
+نمیتونم مثل تو باشم بزنم راحت دل لعنتیتو بشکونمش
+کاش میشد دوباره بتونم دوتا چشای نازتو بیام ببوسمش`
     },
     {
         id:"Fake",
@@ -1163,46 +1276,281 @@ const songs = [
         new:false,
         cover:"FAKE CO.jpg",
         audio:"Fake.mp3",
-        lyrics:`وقتی شهر می‌خوابه
-صداها بیدارن
+        lyrics:`کردی اشتباه زیاد
+من دوست داشتم ولی تمومی نداشت انگار ج*نده بازیت
+هی شد این عشق ما سیاهو
+مثل ما میاد نه
+حس ما نی لاو 
+یه زمان میخواستم تو کنارم باشی 
+ولی زندگی مثل این قصه ها نیا
+کردی تو اشتباه زیاد بچ
 
-این یک آهنگ آزمایشی است.`
+هنو بم حسات کپه
+خرابشه کل این تهران سرت
+هنو بم حسات کپه 
+من میرم یجا دیگه پیدام نشه
+رسیدم امسال تهش
+من لعنتی شدم از چشمات زده
+اخه دوست داشتم بود فیک بام چتت تو
+کی بجام تست کرد لبتو
+
+گفتم بپرم میشی تو بال پروازم
+من همیشه همراهتم 
+من همیشه همراهتم
+حتی بری از یادمو
+بشی بد بامم
+تا بری تنهاشم
+من دوست دارم هرچی بگی دربارم
+من همیشه همراهتم 
+من همیشه همراهتم
+
+حالم داغون ترینه 
+دید دوسش دارم رفت با اون پریدش
+اون دلت واقعا پلیده
+بت این همه عشق دادم بازم ندیدش
+برمیگردی ولی این دل لعنتیم راحت کپیده
+بهت گفتم اون دختر خوبو از یادم نگیرش
+
+یبار برگرد به اولین خاطرمون 
+چیشد بگا رفتش رابطمون 
+هستم لعنتی من یادت هنو
+رفتی اون سر دریا زیاده فاصلمون
+
+گذاشتی رو سینم کلت
+تو روتینت بود کنی کوچیکم یه دور
+تا رفتی رو فیس من زودی خنده مردو
+بودی بچه تخس
+ولی در میاد یه روزی اشکتو
+
+من ترسیدم
+هرچی شد انداختی تقصیرم
+که اینطور به همه خب بدبینم
+
+دارم میشم هرروز تنها تر
+به جون چشات ک*ری رد دادم
+نیستی به کی بگم حرفامم
+تو دلم درد دارم`
     },
     {
         id:"Yadegariat",
         name:"Yadegariat",
         year:"2026",
         new:false,
-        cover:"FAKE CO.jpg",
+        cover:"Picsart_26-11-24_20-05-02-273.jpg",
         audio:"Arisha - Yadegariat.mp3",
-        lyrics:`وقتی شهر می‌خوابه
-صداها بیدارن
+        lyrics:`معلومه خنده های فیکت
+لیاقت نداشتی من دادم هرروز عشق بت
+باز یاده توعه هنو دلم نصفش
+شنیدم انقد گریه کردی  دیگه ب*گا رفته چشمت
 
-این یک آهنگ آزمایشی است.`
+برو نمیخوام بشنوم دیگه صداتو من 
+نمیخوام چشاتو من
+ناز نگاتو نه
+کاش بودیم بجای هم
+میشم ستاره تش
+یه روز پر میزنم میرم از این حصار ترس
+
+برو از حرفات بیزارم
+میگی عاشقتم ولی تنهات میزارم
+بهم زنگ زدی دیدی اشکات میبارن
+حس توی دستات نی یادم
+یجوری میخورم تا خود فرداش میپاچم
+
+اگه تو خیابون دیدیم همو
+اگه جایی جلوت پیچیدمو
+اگه دیدی یهو پیوی منو
+باهام حرف نزن که حالم میشه ک*ری ترو
+
+مرا ببوس بره اخرین بار
+بازم یه روز دیدمت شاید اینجا
+نری از یادم اینبار
+توی دنیای بعدیمون بازم باهمیم ما
+
+همش دنبال بهونه بودیا
+گفتم بهت میاد تیشرتامو کل هودیام
+هنو تو کمدم مونده کل یادگاریات
+هنو عکسمونم تو اتاقم مونده رو دیوار
+
+اگه تو خیابون دیدیم همو
+اگه جایی جلوت پیچیدمو
+اگه دیدی بهو پیوی منو
+باهام حرف نزن که حالم میشه ک*ری ترو`
     },
     {
         id:"Dark heart",
         name:"Dark heart",
         year:"2026",
         new:false,
-        cover:"FAKE CO.jpg",
+        cover:"Picsart_26-11-24_20-05-02-273.jpg",
         audio:"Arisha - Dark Heart.mp3",
-        lyrics:`وقتی شهر می‌خوابه
-صداها بیدارن
+        lyrics:`برو همه کارات فله 
+برو برو پیش همون آدمای دورت
+برو برو هرچی که شد دیگه پای خودت
+من که دوست داشتم رفیقات میکردن همش پرت
+برو همون چاقالا بگ*ان تو مخت
 
-این یک آهنگ آزمایشی است.`
+گفتم یه روز میری قول میدم بهت
+اینو من قول میدت بهت
+یه روزی صبح میرم دلت
+برام تنگ میشه و از این اشکا پر میشن چشت
+اینو من قول میدم بهت
+یه روزی همه میان گل میدن بهم
+
+دیگه تخته کردم در دلمو
+دیگه نمیبینی گولتو بخورم سریع بچه بشمو
+چون کلی در اوردی اشک چشمو
+دیگه محاله جایی با توعه هرزه برمو
+
+زدی به پیکش 
+من انقد دوست داشتم حتی 
+اومدش رفیقت چشمش در
+حست کپه 
+بچ اسمت پخش
+من میخواستم پیشم وقتی فیمس شم
+
+اگه در اومد اشکت زرتی زنگ نزن بچ
+ندارم حسی بت اصلا بچ
+دلم نی پیگیرت
+شدی فیسی خب عوض بچ
+
+هرجا موندی تنها باز نیوفت یادم
+چون از سردیت دلم من یخ زد 
+شبا تو برفا برد منم خوابم
+چشم به عکسامون دل لعنتیم گرف بازم
+میشم بستری یه شب اونقد بکنم تا مست 
+
+دلم داره میشه دارک کلی خونه
+دلم داره میشه دارک ولی خوبه
+چشام داره میره خواب
+خیابون شده برام خونه
+دلم داره میشه دارک نمیشه خوشحال باشم آخه مگه زوره
+
+هرکی بد میگفتن ازت پشتت بودم 
+تو گولم زدی چون که چشات برام کیری خوشگل بودن
+تو دستم پیک توی قلبم سوزن
+یا هر شب تو اشک یا مستم تو لک
+هی میشه بدتر مودم
+
+میوفته میسکال ازت 
+من قلبم میشکنه بیست بار فقط
+تو بدجنس بودیو دلم میخواد بدم دیس لاو همش
+اون برام هیچکار نکرد و خر نمیشم سرش اینبار منم
+
+هی میرفت نگات هرز
+نیومد صدام در 
+تو نیستی میکنم با چشات مست
+بعد سه کام حبس 
+من دیدم با این چشام یبار مرگ
+
+دیگه نمیتونم بهت بدم فرصت
+تو که هیچ از کل آدما من خوردم
+من که جونمم میدادم چرا بد میگی هی پشتم
+هرچقد عاشقت بودم تو دلم کشتم
+هرکی اومد پیشم صبح رفتش
+
+دلم داره میشه دارک کلی خونه
+دلم داره میشه دارک ولی خوبه
+چشام داره میره خواب
+خیابون شده برام خونه
+دلم داره میشه دارک نمیشه خوشحال باشم آخه مگه زوره`
     },
     {
         id:"Negaran Nabash",
         name:"Negaran Nabash",
         year:"2026",
         new:false,
-        cover:"FAKE CO.jpg",
+        cover:"Picsart_26-11-24_20-05-02-273.jpg",
         audio:"Arisha - Negaran Nabash.mp3",
-        lyrics:`وقتی شهر می‌خوابه
-صداها بیدارن
+        lyrics:`نگران نباش من یادت هستم
+نگران نباش از پیشت رفتم
+زنگ بزن بهم دلت گرفت هروقت
+نگران نباش هرچی شد قلبم 
+حالمون بدتر و بدتر
 
-این یک آهنگ آزمایشی است.`
+منو یادت نره ها
+کسی گفت بوس بهت بجا من خوابت نره ها
+دلم قول داده بهم بعدت عاشق نشه ها
+منو یادت نره ها
+تنگ میشه دلم بره ما
+منو یادت نره ها
+
+حرفامو بگم به کی من
+نیستی پیک میزنم بی جنبه میشم
+هی بازم میریزم 
+دست خودم نی من اخر میمیرم
+
+این دلم طاقت نداره 
+یادت میمونم حتی بگذره اسممو یادت نباشه 
+نشنوم حالت خرابه 
+که بد میشه حالم این دلم نشد بهت عاشق نباشه
+
+بی تو تنها شدم 
+چقدر بزنم اخه حرف با خودم
+همش ببینی لای دردام گمم
+ریختم تو خودم از اشکام پرم
+چقدر شده برام فردام مزخرف
+
+چشمامو شبنم زدش 
+چقدر شکست اخه قلبم سرت
+کلی دلم پر بود ولی حرف نمیزدم اوضاع بدتر نشه 
+برو بهم سردرد نده
+من عادت دارم انقد رفتن همه
+
+اخه قربون لبخندات
+دادی تو خب توی دستم دراگ
+آدما هرروز یه رنگن بات 
+میشه بد هرروز هی سردادت
+
+بی تو با دنیا غریبم
+بی تو من رویا ندیدم
+میداد اون چشمات فریبممم
+بی تو من تنها ترینم
+
+بودم لاولی فن تو 
+اخه خورد شدم دوباره تو ساختی منو خب
+میگن اشک نریز کلی اخه تایم میبره خب
+دیگه چیزی نمونده برا من باختم همرو
+
+حتی یادت میمونم تو آسمون و زمین
+هنوز دوست دارم اخه عاشقونه ترین شکل
+هنوز آرزوی منی
+کاش بشه ببینمت دوباره تو زندگی بعدیم باز
+بودم بچگونه ترین بات
+
+بی تو با دنیا غریبم
+بی تو من رویا ندیدم
+میداد اون چشمات فریبممم
+بی تو من تنها ترینم
+
+چرا انقد بدجنسی بام
+تو دوستم داشتی این نامردا کردن با قلبت چیکار
+من دیگه از حرفات بیزارم
+مهم نی کل شب اشکام میبارن
+انقدم زدم که فرداش نی یادم 
+
+چرا کابوسام تموم نمیشه
+ول کنم نیست از پلوم نمیره
+من خوشحال میکردمش
+کاری کرد اشک این چشام بریزه 
+انقد برات میخونم این صدام بگیره
+
+من مست چشاتم
+دلمو آتیش میرد آخه بغض صداتم
+هنوزم محو نگاتم
+کاش میشد بغلت یه لحظه بخوابم 
+
+دادی بم لاو بعد 
+زدی بم باز
+باتو میره تایمم سریع هی ف*اک
+غریبه ایم ما
+یهو میرم غیب میشم همین امسال
+زدیم هی دراگ باهم زدیم هی لاین
+من دوست داشتم بی لیاقت ترین ای لاو 
+
+بی تو با دنیا غریبم
+بی تو من رویا ندیدم
+میداد اون چشمات فریبممم
+بی تو من تنها ترینم`
     },
     {
         id:"Hanoo",
@@ -1211,10 +1559,37 @@ const songs = [
         new:false,
         cover:"FAKE CO.jpg",
         audio:"Arisha - Hanoo.mp3",
-        lyrics:`وقتی شهر می‌خوابه
-صداها بیدارن
+        lyrics:`تا گفتی تمومه همچی لرزید دلمو
+اشکام ریخت سر همون که نمیزاشت غمگین بشم
+حرفات به دلم بد نیش میزدو 
+برعکس چشات منو تسخیر میکرد
+دردش کمتر بود اگه چپ سینمو باشمشیر میزدو
+نمیگفت خوشحاله همچین بی من
 
-این یک آهنگ آزمایشی است.`
+هنوز میخوامت ک*رم تو ریسکاش
+هنوز میخوامت با اینکه جوابی ندیدم تکست دادم بهت 20 بار
+هنوز میخوامت با اینکه تو دل تو اصلا نیست لاو
+بدون سر توعه یه روز با گلاک پاچیده گیجگام
+هنوز میخوامت تورو بی وجدان 
+
+منو میدیدی میزدش چشات برق
+میشدم ساعتا تو اون نگات غرق هی
+دختر سرتو همچیم به باد رفت 
+کلی صدات زدم اومد صدام بند
+انقد خاطره داریم که دارم از کل این تهران ترس
+
+بی تو به کابوسام همش غلبه سخته
+نباشم با کیا میخوای بپیچی خب آخر هفته
+شدم با همه سرد 
+این روانی جونش به خنده هات وصله
+باورش تلخ که فکر میکنم همش چجوری رفتش
+شدم باهمه بد 
+چون این دیوونه سرت میکردش با همه جنگ
+
+هنو هرجا که میرَم ، یه گوشه تنها میشینم
+هنو هرجایى بى من ، تاثیرِشو میبینم
+هنو ، هر کى که میشناسَتِتو ، تحویل میگیرم
+هنو ، اگه بِهِم بِگَن واقعاً رفتى ، میمیرم`
     }
 ];
 
@@ -1352,14 +1727,14 @@ window.addEventListener("resize",resizeVisualCanvases);
 function createParticles(){
     particles=[];
 
-    for(let i=0;i<110;i++){
+    for(let i=0;i<45;i++){
         particles.push({
             x:Math.random()*screenWidth,
             y:Math.random()*screenHeight,
-            radius:Math.random()*2.1+.65,
-            speedX:(Math.random()-.5)*.55,
-            speedY:(Math.random()-.5)*.55,
-            opacity:Math.random()*.65+.25,
+            radius:Math.random()*1.5+.45,
+            speedX:(Math.random()-.5)*.35,
+            speedY:(Math.random()-.5)*.35,
+            opacity:Math.random()*.35+.12,
             phase:Math.random()*Math.PI*2
         });
     }
@@ -1409,7 +1784,7 @@ function drawParticles(time){
         if(particle.y<0)particle.y=screenHeight;
         if(particle.y>screenHeight)particle.y=0;
 
-        const pulse=.65+Math.sin(time*.001+particle.phase)*.35;
+        const pulse=.55+Math.sin(time*.0007+particle.phase)*.25;
 
         ambientCtx.beginPath();
         ambientCtx.arc(particle.x,particle.y,particle.radius,0,Math.PI*2);
@@ -1418,7 +1793,7 @@ function drawParticles(time){
             `rgba(232, 39, 62, ${particle.opacity*pulse})`;
 
         ambientCtx.shadowColor="#ff304d";
-        ambientCtx.shadowBlur=17;
+        ambientCtx.shadowBlur=9;
         ambientCtx.fill();
     });
 
@@ -1574,7 +1949,7 @@ function showSongs(list=songs){
                     ${song.name}
                     ${song.new?'<span class="new">NEW</span>':''}
                 </h3>
-                <p>ARISHA · SINGLE · ${song.year}</p>
+                <p>ARISHA</p>
             </div>
 
             <div class="actions">
@@ -2616,4 +2991,4 @@ if(requestedSong){
 
 <script src="script.js"></script>
 </body>
-</html>
+</html>ّّ
